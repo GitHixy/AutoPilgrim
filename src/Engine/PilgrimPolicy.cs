@@ -65,7 +65,7 @@ public static class PilgrimPolicy
         if (title && c.InCombat && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 1 && Spare(Pomander.Haste))
             return (Pomander.Haste, "the set's clock is running out: Haste for the kills");
         // The last Serenity is kept for a no-items floor.
-        if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && p.Count(Pomander.Serenity) >= 2
+        if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && p.Count(Pomander.Serenity) >= (p.PassageActive ? 3 : 2)
             && (c.BadEnchantment || (p.Floor > 60 && c.Gloom)))
             return (Pomander.Serenity, "Bad floor enchantment");
 
