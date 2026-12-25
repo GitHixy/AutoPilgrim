@@ -92,6 +92,7 @@ public sealed class PilgrimProfile : IDungeonProfile
     public bool SilverHoldsStones => true;
     // Enlil: coffers raise the aetherpool up to 70, and from 71 no more. Past 60 a second monster is too much for a detour.
     public (int From, int To) SilverHunt => (31, 60);
+    public uint VotiveObject => 2014759;
     // DeepDungeon4GimmickEffect's rows. Only the last three are bad, and only from 31 (Maygi, Enlil).
     public IReadOnlyDictionary<int, VotiveEffect> VotiveEffects { get; } = new Dictionary<int, VotiveEffect>
     {
