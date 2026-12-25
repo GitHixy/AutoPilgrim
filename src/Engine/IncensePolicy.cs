@@ -1,0 +1,57 @@
+using System;
+using System.Linq;
+
+namespace AutoPalace.Engine;
+
+/// <summary>
+/// When to burn an incense. Barkbalm is the bosses' (double HP and a fairy that hits as hard as we do) and one is always
+/// kept for floor 99; Poisonfruit kills a whole floor while nothing can hurt us; Mazeroot opens the way, lifts the
+/// enchantments and turns what's on us into shrubs (Maygi, Enlil). Only one fairy at a time, and it stays for the floor.
+/// </summary>
+public static class IncensePolicy
+{
+    // The game's slot kinds, in the order of its sheet.
+    public const byte Poisonfruit = 1, Mazeroot = 2, Barkbalm = 3;
+
+    /// <summary>The slot to use now and why; null for none.</summary>
+    /// <param name="stones">Which incense each slot holds, 0 for none.</param>
+    public static (int Slot, string Why)? Decide(byte[] stones, StoneMoment m)
+    {
+        int Slot(byte kind) => Array.IndexOf(stones, kind);
+        var held = stones.Count(s => s != 0);
+        if (held == 0) return null;
+        var barks = stones.Count(s => s == Barkbalm);
+
+        if (m.Boss)
+        {
+            // The fairies take a cast: before the pull.
+            if (m.InCombat) return null;
+            if (m.Floor == 99)
+                return barks > 0 ? (Slot(Barkbalm), "the last boss") : Slot(Mazeroot) >= 0 ? (Slot(Mazeroot), "the last boss, and no Barkbalm") : null;
+            // Up to 20 they die fast enough; on 90 one has to be left for 99.
+            var spare = barks >= 2 || m.Floor < 90;
+            return barks > 0 && spare && (m.Floor > 20 || held == stones.Length || m.SetLate) ? (Slot(Barkbalm), "the boss ahead") : null;
+        }
+
+        // The ones for a floor. Barkbalm only where another is left.
+        var wipe = Slot(Poisonfruit) >= 0 ? Slot(Poisonfruit) : Slot(Mazeroot);
+        var last = wipe >= 0 ? wipe : barks >= 2 ? Slot(Barkbalm) : -1;
+
+        // About to lose a fight nothing else has dealt with.
+        if (m.InCombat && m.Aggro > 0 && m.HpRatio < m.EmergencyHp && !m.Handled && (!m.RaisingArmed || (m.Floor >= 71 && m.Aggro >= 2)))
+        {
+            var rescue = wipe >= 0 ? wipe : Slot(Barkbalm);
+            return (rescue, $"HP {m.HpRatio:P0} with {m.Aggro} on us");
+        }
+        if (last < 0 || m.PassageOpen || m.MonstersNear == 0) return null;
+
+        // Mazeroot opens the way at once: the floors with a bad enchantment are the ones to skip.
+        if (m.Floor >= 61 && m.BadEnchantment && !m.InCombat && Slot(Mazeroot) >= 0) return (Slot(Mazeroot), "a bad enchantment: the way opened at once");
+        // With three held the silver coffers are left closed.
+        if (held == stones.Length) return (last, "three held: room for the silver coffers");
+        if (wipe < 0) return null;
+        if (m.Title && m.Floor >= 95) return (wipe, "95-98: the floors that end runs");
+        if (m.Title && m.Floor >= 91 && held >= 2) return (wipe, "91-94: a spare one for the floor");
+        return m.SetLate && held >= 2 ? (wipe, "the set's clock: a spare one for the floor") : null;
+    }
+}

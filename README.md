@@ -1,0 +1,64 @@
+<p align="center">
+  <img src="icon.png" alt="AutoPilgrim" width="128" height="128">
+</p>
+
+# AutoPilgrim
+
+**Press Start. Walk Pilgrim's Traverse alone, floor 1 to 100.**
+
+A [Dalamud](https://github.com/goatcorp/Dalamud) plugin for Final Fantasy XIV that plays Pilgrim's Traverse solo, start to finish: it travels to Il Mheg, works through Vanthau's menus and save slots, explores every floor, fights every boss, uses pomanders and incense and comes back for the next set, up to the last boss on floor 99 and the way out on 100.
+
+It shares its core with [AutoPalace](https://github.com/GitHixy/AutoPalace) (Palace of the Dead), [AutoOrthos](https://github.com/GitHixy/AutoOrthos) (Eureka Orthos) and [AutoHeaven](https://github.com/GitHixy/AutoHeaven) (Heaven-on-High) through [DeepDungeonCore](https://github.com/GitHixy/DeepDungeonCore): walking, traps, fights, learning and maps improve for all of them. This repository holds what is Pilgrim's Traverse's own: its places and objects, its pomander and incense rules, its bosses and its release notes.
+
+[![Website](https://img.shields.io/badge/Website-githixypluginffxiv.vercel.app-D6B068?logo=googlechrome&logoColor=white)](https://githixypluginffxiv.vercel.app)
+[![Patreon](https://img.shields.io/badge/Patreon-Support%20me-FF424D?logo=patreon&logoColor=white)](https://www.patreon.com/GitHixy)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/9kjUjWDBkJ)
+
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+![Dalamud API](https://img.shields.io/badge/Dalamud%20API-15-6FB8E0)
+
+> [!IMPORTANT]
+> **AutoPilgrim plays the game for you.** That's against the game's terms of service, which is why it lives only in a custom repository and will never be on the official one. Use it at your own risk.
+
+---
+
+## What it needs
+
+| Plugin | Why |
+| --- | --- |
+| **BossMod (VBM)** | Fights, dodges and explores each floor, with its Deep Dungeon AI and a module for each of the ten bosses. |
+| **vnavmesh** | Walks to Vanthau, Tyr Marn and Ose Wyd in Il Mheg, and around boss arenas. |
+| **Palantir** | Known trap locations, so VBM and the bot's own walks steer around them. A map made by the players themselves fills in what it doesn't have. |
+
+Pilgrim's Traverse needs the quests that start with *Pilgrimage of Light* in the Crystarium (level 91).
+
+**Pilgrim's Potions** are bought automatically from Ose Wyd next to Vanthau, twenty for one potsherd, when they run low.
+
+## Pomanders and incense
+
+- **Witching** for every new pack of three or more, and as an emergency.
+- **Steel**, **Strength** and **Haste** before every boss; from floor 71 a spare Steel and Strength for the fights, and Haste for the kills when the set runs late.
+- **Purification** when a trap has taken your skills away, and before the boss of floor 80, whose bleed it blocks.
+- **Devotion** turns the next floor into one-hit kills: from floor 91, with three in the bag, or when the set runs late. Never where its votive can't come (the ninth floor of a set, or past 97).
+- **Raising**: a spare one kept armed, the last one from floor 61, any of them when a fight is being lost. They stop dropping after 79.
+- **Sight** and **Safety** from floor 31, every floor from 61.
+- **Serenity** against bad enchantments and no-items floors; **Purity** against pox; **Flight** from floor 31; **Affluence**, **Fortune** and **Intuition** on ordinary floors.
+- **Incense**: *Barkbalm* for the bosses from 30, the last one kept for floor 99. *Poisonfruit* and *Mazeroot* for a fight being lost, floors 95-98, and an ordinary floor when all three slots are full.
+- **Votive candelabras** are lit on the way, and the mudball and the bomb they turn you into are played for you.
+
+## Anonymous stats
+
+By default the plugin sends each floor it plays to the plugin site (job, floor, time, lowest HP, kills, deaths and their cause, pomanders, aetherpool, how many trap spots Palantir knows, and which of a fixed list of plugins that could get in the way are loaded, no others), and says when a run is going. With each floor goes a recording of its fights, about 6 KB: where you and the monsters stood, what was cast, HP, the effects on you, the hits you took and the skills and items you used. No other player is ever in it. A random id tells installations apart. Your character name, world and chat are never sent. Turn it all off in Settings with "Share anonymous stats", or only the recordings with "Share fight recordings".
+
+## Building
+
+```
+git clone --recursive https://github.com/GitHixy/AutoPilgrim
+dotnet build -c Release
+```
+
+The core comes from the `core/` submodule; with a `DeepDungeonCore` folder next to this one, that copy is used instead.
+
+## License
+
+GPL-3.0. Monster data from [NecroLens](https://github.com/Jukkales/NecroLens) (MIT, see `data/NECROLENS-LICENSE.txt`).

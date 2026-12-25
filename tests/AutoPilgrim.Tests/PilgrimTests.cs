@@ -1,0 +1,252 @@
+using AutoPalace.Dungeons;
+using AutoPalace.Engine;
+using AutoPalace.Game;
+using AutoPalace.Learning;
+using AutoPalace.Models;
+using Xunit;
+
+namespace AutoPilgrim.Tests;
+
+/// <summary>Pilgrim's Traverse's profile: the values the rest of the plugin builds on.</summary>
+public class PilgrimProfileTests
+{
+    private static readonly IDungeonProfile P = Dungeon.Current;
+
+    [Fact]
+    public void Identity()
+    {
+        Assert.Equal("AutoPilgrim", P.PluginName);
+        Assert.Equal("autopilgrim", P.SiteApi);
+        Assert.Equal(4u, P.DeepDungeonId);
+        Assert.Equal(100, P.LastFloor);
+    }
+
+    [Theory]
+    [InlineData(10, true)]
+    [InlineData(90, true)]
+    [InlineData(99, true)]
+    [InlineData(100, true)]
+    [InlineData(98, false)]
+    [InlineData(1, false)]
+    public void BossFloors(int floor, bool boss) => Assert.Equal(boss, P.IsBossFloor(floor));
+
+    [Theory]
+    [InlineData(1u, Pomander.Safety)]
+    [InlineData(11u, Pomander.Serenity)]
+    [InlineData(12u, Pomander.None)]       // Rage, the Palace's
+    [InlineData(14u, Pomander.Intuition)]
+    [InlineData(15u, Pomander.Raising)]
+    [InlineData(17u, Pomander.None)]       // Frailty, Heaven-on-High's
+    [InlineData(36u, Pomander.Haste)]
+    [InlineData(37u, Pomander.Purification)]
+    [InlineData(38u, Pomander.Devotion)]
+    public void SheetRowsAreThePomanders(uint row, Pomander item) => Assert.Equal(item, P.ItemOfRow(row));
+
+    [Fact]
+    public void SixteenDifferentItemsThatFitTheSnapshot()
+    {
+        Assert.Equal(16, P.Items.Distinct().Count());
+        Assert.All(P.Items, i => Assert.True((int)i < PalaceSnapshot.ItemKinds));
+        Assert.Contains(2014939u, P.TrapObjects); // the fae trap
+    }
+
+    [Theory]
+    [InlineData("Sack of Gilded Light", true)]
+    [InlineData("Sack of First Light", true)]
+    [InlineData("Sack of Nuts", false)]
+    [InlineData("Lantern Light", false)]
+    public void TheHoardsSacks(string name, bool sack) => Assert.Equal(sack, P.IsSack(name));
+
+    /// <summary>The sets are built to different sizes: the way to the Pylon is guessed with the floor's own.</summary>
+    [Theory]
+    [InlineData(1, 65f)]
+    [InlineData(35, 63f)]
+    [InlineData(75, 80f)]
+    [InlineData(95, 56f)]
+    public void TheNextRoomSouth(int floor, float away)
+        => Assert.Equal(away, CairnGrid.Estimate(default, 17, 12, floor).Y);
+}
+
+/// <summary>One situation each and the pomander (or none) it should give.</summary>
+public class PilgrimPolicyTests
+{
+    private static readonly Arm Steady = new("steady", "Level: level up, then the Pylon", ClearMode.Leveling, 0, 1);
+
+    private static PomanderContext Ctx(int floor, params (Pomander P, int N)[] bag)
+    {
+        var c = new PomanderContext
+        {
+            Palace = new PalaceSnapshot { InPalace = true, Floor = floor },
+            Config = new Configuration(),
+            Kind = RunKind.Title,
+            Plan = new FloorPlan(Steady, Steady.Clear, Steady.MaxPull, true, false, false, 0.45, "test"),
+            HpRatio = 1f,
+            FloorStartDone = true,
+            BossBuffsDone = true,
+            DangerBuffsDone = true,
+        };
+        foreach (var (p, n) in bag) c.Palace.Pomanders[(int)p] = n;
+        return c;
+    }
+
+    private static PomanderContext Fight(PomanderContext c, int aggro, float hp = 1f)
+    {
+        c.InCombat = true;
+        c.Aggro = aggro;
+        c.HpRatio = hp;
+        return c;
+    }
+
+    private static PomanderContext Start(PomanderContext c)
+    {
+        c.FloorStartDone = false;
+        return c;
+    }
+
+    private static Pomander? Pick(PomanderContext c) => PilgrimPolicy.Decide(c)?.Pomander;
+
+    [Fact]
+    public void EmptyBagGivesNothing() => Assert.Null(Pick(Ctx(15)));
+
+    [Fact]
+    public void TheBossGetsSteelStrengthAndHaste()
+    {
+        var c = Ctx(40, (Pomander.Steel, 1), (Pomander.Strength, 1), (Pomander.Haste, 1), (Pomander.Purification, 1));
+        c.BossBuffsDone = false;
+        foreach (var next in new[] { Pomander.Steel, Pomander.Strength, Pomander.Haste })
+        {
+            Assert.Equal(next, Pick(c));
+            c.UsedThisFloor.Add(next);
+        }
+        Assert.Null(Pick(c));
+    }
+
+    [Theory]
+    [InlineData(80, Pomander.Purification)]
+    [InlineData(70, null)]
+    public void PurificationForTheBleedOf80(int floor, Pomander? expected)
+    {
+        var c = Ctx(floor, (Pomander.Purification, 1));
+        c.BossBuffsDone = false;
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Fact]
+    public void PurificationGivesTheSkillsBackInAFight()
+    {
+        var c = Fight(Ctx(45, (Pomander.Purification, 1)), 1);
+        Assert.Null(Pick(c));
+        c.Pacified = true;
+        Assert.Equal(Pomander.Purification, Pick(c));
+    }
+
+    [Theory]
+    [InlineData(91, 1, false, Pomander.Devotion)]
+    [InlineData(96, 1, false, Pomander.Devotion)]
+    [InlineData(97, 3, true, null)]        // no votive on 98
+    [InlineData(98, 3, true, null)]
+    [InlineData(48, 3, true, null)]        // none on the ninth floor of a set
+    [InlineData(45, 1, false, null)]
+    [InlineData(45, 1, true, Pomander.Devotion)]
+    [InlineData(45, 3, false, Pomander.Devotion)]
+    public void DevotionOnlyWhereItsVotiveCanCome(int floor, int count, bool late, Pomander? expected)
+    {
+        var c = Start(Ctx(floor, (Pomander.Devotion, count)));
+        c.SetLate = late;
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Theory]
+    [InlineData(45, 1, null)]
+    [InlineData(45, 2, Pomander.Raising)]
+    [InlineData(65, 1, Pomander.Raising)]
+    public void TheLastRaisingIsKeptForTheDeepFloors(int floor, int count, Pomander? expected)
+        => Assert.Equal(expected, Pick(Ctx(floor, (Pomander.Raising, count))));
+
+    [Fact]
+    public void ButItsUsedOnAnyFloorBeforeDying()
+        => Assert.Equal(Pomander.Raising, Pick(Fight(Ctx(25, (Pomander.Raising, 1)), 1, hp: 0.3f)));
+
+    [Theory]
+    [InlineData(25, null)]
+    [InlineData(35, Pomander.Flight)]
+    [InlineData(39, null)]
+    public void NoFlightWhereThereIsTimeToSpare(int floor, Pomander? expected)
+        => Assert.Equal(expected, Pick(Start(Ctx(floor, (Pomander.Flight, 2)))));
+
+    [Fact]
+    public void HasteWhenTheClockRunsOut()
+    {
+        var c = Fight(Ctx(44, (Pomander.Haste, 1)), 1);
+        Assert.Null(Pick(c));
+        c.RageForTime = true;
+        Assert.Equal(Pomander.Haste, Pick(c));
+        c.Palace.Floor = 47; // the boss's
+        Assert.Null(Pick(c));
+    }
+}
+
+public class IncensePolicyTests
+{
+    private const byte Poison = IncensePolicy.Poisonfruit, Maze = IncensePolicy.Mazeroot, Bark = IncensePolicy.Barkbalm;
+
+    private static StoneMoment On(int floor, bool boss = false, bool combat = false, int aggro = 0, float hp = 1f, bool raising = true,
+        bool open = false, bool late = false, bool handled = false, bool cursed = false, int near = 3)
+        => new(floor, boss, combat, aggro, hp, 0.45f, raising, open, late, handled) { Title = true, MonstersNear = near, BadEnchantment = cursed };
+
+    private static int? Slot(byte[] stones, StoneMoment m) => IncensePolicy.Decide(stones, m)?.Slot;
+
+    [Theory]
+    [InlineData(10, 1, false, null)]
+    [InlineData(10, 1, true, 0)]
+    [InlineData(50, 1, false, 0)]
+    [InlineData(90, 1, false, null)]   // the last one is for 99
+    [InlineData(90, 2, false, 0)]
+    [InlineData(99, 1, false, 0)]
+    public void BarkbalmForTheBosses(int floor, int held, bool late, int? slot)
+        => Assert.Equal(slot, Slot([Bark, held > 1 ? Bark : (byte)0, 0], On(floor, boss: true, late: late)));
+
+    [Fact]
+    public void NoFairyOnceTheBossIsPulled() => Assert.Null(Slot([Bark, Bark, 0], On(50, boss: true, combat: true, aggro: 1)));
+
+    [Fact]
+    public void MazerootAtTheLastBossWithoutABarkbalm()
+    {
+        Assert.Equal(1, Slot([Poison, Maze, 0], On(99, boss: true)));
+        Assert.Null(Slot([Poison, Maze, 0], On(50, boss: true)));
+    }
+
+    [Fact]
+    public void AFightAboutToBeLost()
+    {
+        Assert.Equal(1, Slot([Maze, Poison, 0], On(35, combat: true, aggro: 2, hp: 0.3f, raising: false)));
+        Assert.Equal(0, Slot([Bark, 0, 0], On(35, combat: true, aggro: 2, hp: 0.3f, raising: false)));
+        Assert.Null(Slot([Poison, 0, 0], On(35, combat: true, aggro: 2, hp: 0.3f)));
+        Assert.Equal(0, Slot([Poison, 0, 0], On(75, combat: true, aggro: 2, hp: 0.3f)));
+        Assert.Null(Slot([Poison, 0, 0], On(75, combat: true, aggro: 2, hp: 0.3f, handled: true)));
+    }
+
+    [Theory]
+    [InlineData(96, 1, true)]
+    [InlineData(92, 1, false)]
+    [InlineData(92, 2, true)]
+    [InlineData(85, 2, false)]
+    public void TheLastFloorsAreWiped(int floor, int held, bool used)
+        => Assert.Equal(used, Slot([Poison, held > 1 ? Bark : (byte)0, 0], On(floor)) != null);
+
+    [Fact]
+    public void ThreeHeldLeavesOneToTheFloorButNeverTheOnlyBarkbalm()
+    {
+        Assert.Equal(1, Slot([Bark, Maze, Maze], On(25)));
+        Assert.Equal(0, Slot([Bark, Bark, Bark], On(25)));
+        Assert.Null(Slot([Bark, Maze, 0], On(25)));
+        Assert.Null(Slot([Bark, Maze, Maze], On(25, open: true)));
+    }
+
+    [Fact]
+    public void MazerootSkipsAFloorWithABadEnchantment()
+    {
+        Assert.Equal(1, Slot([Poison, Maze, 0], On(65, cursed: true)));
+        Assert.Null(Slot([Poison, Maze, 0], On(45, cursed: true)));
+    }
+}
