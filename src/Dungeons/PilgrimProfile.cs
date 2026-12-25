@@ -86,6 +86,7 @@ public sealed class PilgrimProfile : IDungeonProfile
     // Twenty for one potsherd, bought; from 71 no more potsherds turn up and one should be running in every fight.
     public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (20, 0, 60);
     public bool PotionsDrop => false;
+    public bool SilverHoldsStones => true;
     public int PotionsFreelyFrom => 71;
     public uint InstantPotionItem => 47701;
     public string InstantPotionName => "Ultra-Potion";
