@@ -38,7 +38,7 @@ public static class IncensePolicy
         var last = wipe >= 0 ? wipe : barks >= 2 ? Slot(Barkbalm) : -1;
 
         // About to lose a fight nothing else has dealt with.
-        if (m.InCombat && m.Aggro > 0 && m.HpRatio < m.EmergencyHp && !m.Handled && (!m.RaisingArmed || (m.Floor >= 71 && m.Aggro >= 2)))
+        if (!m.Handled && ((m.Dying && !m.RaisingArmed) || (m.InCombat && m.Floor >= 71 && m.Aggro >= 2 && m.HpRatio < m.EmergencyHp)))
         {
             var rescue = wipe >= 0 ? wipe : Slot(Barkbalm);
             return (rescue, $"HP {m.HpRatio:P0} with {m.Aggro} on us");
