@@ -249,4 +249,21 @@ public class IncensePolicyTests
         Assert.Equal(1, Slot([Poison, Maze, 0], On(65, cursed: true)));
         Assert.Null(Slot([Poison, Maze, 0], On(45, cursed: true)));
     }
+
+    [Theory]
+    [InlineData(-610.1f, -607f)] // where the first one broke the left window
+    [InlineData(-600.5f, -607f)]
+    [InlineData(-598f, -593f)]
+    [InlineData(-582f, -593f)]
+    public void Spinelash_goes_down_the_closer_gold_line(float x, float line) => Assert.Equal(line, SpinelashRule.Stand(x));
+
+    [Fact]
+    public void The_reset_line_is_counted_from_the_way_in()
+    {
+        string[] menu = ["Lonely Explorer", "Some Name", "Illumed Aetherpool Arm +99", "Illumed Aetherpool Armor +99",
+            "Enter Pilgrim's Traverse", "Invoke the Final Verse", "Invoke the Final Verse (Quantum)", "Reset your progress",
+            "Disband your fixed party", "View your scores"];
+        Assert.Equal(3, EntryMenu.ResetLine(menu));
+        Assert.Equal(-1, EntryMenu.ResetLine(menu[..7]));
+    }
 }
