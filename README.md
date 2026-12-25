@@ -32,7 +32,7 @@ It shares its core with [AutoPalace](https://github.com/GitHixy/AutoPalace) (Pal
 
 Pilgrim's Traverse needs the quests that start with *Pilgrimage of Light* in the Crystarium (level 91).
 
-**Pilgrim's Potions** are bought automatically from Ose Wyd next to Vanthau, twenty for one potsherd, when they run low.
+**Pilgrim's Potions** are bought automatically from Ose Wyd next to Vanthau, twenty for one Illumed Aetherpool Glass, when they run low.
 
 ## Pomanders and incense
 

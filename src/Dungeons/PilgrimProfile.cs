@@ -86,7 +86,7 @@ public sealed class PilgrimProfile : IDungeonProfile
     public string PotionName => "Pilgrim's Potion";
     // Ose Wyd runs the exchange from a talk script: its shop has no name of its own.
     public string PotionMenuEntry => "Exchange artifacts";
-    // Twenty for one potsherd, bought; from 71 no more potsherds turn up and one should be running in every fight.
+    // Twenty for one Illumed Aetherpool Glass, bought; from 71 no more of them turn up and one should be running in every fight.
     public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (20, 0, 60);
     public bool PotionsDrop => false;
     public bool SilverHoldsStones => true;
