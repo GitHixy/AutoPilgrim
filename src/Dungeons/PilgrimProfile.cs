@@ -44,6 +44,9 @@ public sealed class PilgrimProfile : IDungeonProfile
 
     public string EntryPlace => "Wolekdorf";
     public ushort EntryTerritory => 816;   // Il Mheg
+    // The Final Verse and its Quantum: the last boss alone, from the second line of Vanthau's menu.
+    public uint[] Trials { get; } = [1333, 1311];
+    public int? DeleteSaveLine => null;
     public uint EntryAetheryte => 146;     // Wolekdorf
     public uint EntryNpc => 1054942;
     public string EntryNpcName => "Vanthau";
