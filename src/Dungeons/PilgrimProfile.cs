@@ -87,6 +87,22 @@ public sealed class PilgrimProfile : IDungeonProfile
     public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (20, 0, 60);
     public bool PotionsDrop => false;
     public bool SilverHoldsStones => true;
+    // Enlil: coffers raise the aetherpool up to 70, and from 71 no more. Past 60 a second monster is too much for a detour.
+    public (int From, int To) SilverHunt => (31, 60);
+    // DeepDungeon4GimmickEffect's rows. Only the last three are bad, and only from 31 (Maygi, Enlil).
+    public IReadOnlyDictionary<int, VotiveEffect> VotiveEffects { get; } = new Dictionary<int, VotiveEffect>
+    {
+        [1] = new("Mudball", "we roll over the monsters, a hit each"),
+        [2] = new("Bomb", "we blow the monsters up, a hit each, with twice the HP"),
+        [3] = new("Anointed", "a regen for our whole HP"),
+        [4] = new("Mortific", "30% more damage dealt and taken, and our hits heal us"),
+        [5] = new("Recitation", "abilities come back twice as fast"),
+        [6] = new("Swift", "we run much faster"),
+        [7] = new("Frailty", "the monsters deal 30% less damage and take 30% more"),
+        [8] = new("Gloom", "faster and stronger monsters, until a Serenity or a Mazeroot", true),
+        [9] = new("Traps", "a trap in every room", true),
+        [10] = new("No map", "the map is hidden, until a Sight or a Mazeroot", true),
+    };
     public int PotionsFreelyFrom => 71;
     public uint InstantPotionItem => 47701;
     public string InstantPotionName => "Ultra-Potion";
