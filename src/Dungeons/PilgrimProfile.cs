@@ -36,6 +36,10 @@ public sealed class PilgrimProfile : IDungeonProfile
     public int PairsApartFrom => 61;
     public int AreasKillFrom => 51;
 
+    // The Ornamental Leafman's shrublets: half a second after its Leafmash, each hits every 1.8 s for up to a quarter of
+    // a tank's HP, and stuns.
+    public uint AddsEnrageAfter(int floor) => floor == 10 ? 44055u : 0u;
+
     // Floor 1 starts at 91, the dungeon syncs to 100.
     public int LevelCap => 100;
     public int WantedLevel(int floor) => Math.Min(100, 91 + (floor + 2) / 3);
