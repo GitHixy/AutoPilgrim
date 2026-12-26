@@ -7,13 +7,18 @@ namespace AutoPalace.Engine;
 /// <summary>Pilgrim's Traverse's part of the runner (the contract is the core's Runner.Contract).</summary>
 public sealed unsafe partial class Runner
 {
-    // The ten bosses are VBM's (it has a module for each), but for where the last one's Spinelash goes.
+    // The ten bosses are VBM's (it has a module for each), but for the last seconds in Ogbunabali's quicksand and where the last one's Spinelash goes.
     private partial void FightBoss(DateTime now)
     {
+        if (floor == 50) OutOfQuicksand();
         if (floor == 99) AimSpinelash(now);
     }
 
-    private partial void EndBossTactics() => EndSpinelash();
+    private partial void EndBossTactics()
+    {
+        EndQuicksand();
+        EndSpinelash();
+    }
 
     // The votive candelabras are VBM's too: it lights every one it passes and plays the mudball and the bomb.
     private partial void DungeonMobsFirst(DateTime now) { }
@@ -34,7 +39,7 @@ public sealed unsafe partial class Runner
 
     private partial bool NeverWakeHandled => false;
 
-    private partial string? DungeonMovementHold() => spinelashHeld ? "Spinelash" : null;
+    private partial string? DungeonMovementHold() => sandHeld ? "out of the quicksand" : spinelashHeld ? "Spinelash" : null;
 
     private partial bool DungeonHoldsFocus() => false;
 

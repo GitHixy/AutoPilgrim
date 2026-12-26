@@ -40,6 +40,9 @@ public sealed class PilgrimProfile : IDungeonProfile
     // a tank's HP, and stuns.
     public uint AddsEnrageAfter(int floor) => floor == 10 ? 44055u : 0u;
 
+    // Titania and Feo Ul, out of the incenses.
+    public uint[] Allies { get; } = [14268, 14269];
+
     // Floor 1 starts at 91, the dungeon syncs to 100.
     public int LevelCap => 100;
     public int WantedLevel(int floor) => Math.Min(100, 91 + (floor + 2) / 3);

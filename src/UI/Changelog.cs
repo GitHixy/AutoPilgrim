@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.4", "Out of the quicksand", [
+            new(NoteKind.Fixed, "Ogbunabali (floor 50): always back on a rock before the quicksand kills."),
+            new(NoteKind.Fixed, "Bosses: tanks and melee no longer hold on to the boss for too long before moving to safety."),
+            new(NoteKind.Improved, "Getting behind a monster no longer leads into another one's attack."),
+            new(NoteKind.Fixed, "Circles that fall on the ground are left by their own middle, not the caster's."),
+            new(NoteKind.Fixed, "The ally called by an incense is no longer counted as a monster, and nothing is learned from its spells."),
+        ]),
         new("0.1.3", "Better dodges, safer tanks", [
             new(NoteKind.Improved, "Ornamental Leafman (floor 10): Barkbalm, Steel, Strength and the Warrior's burst are used so its adds die before they enrage."),
             new(NoteKind.Fixed, "Floors with a hidden map no longer stop the run."),

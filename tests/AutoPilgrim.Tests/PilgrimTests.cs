@@ -286,6 +286,19 @@ public class IncensePolicyTests
     [InlineData(-582f, -593f)]
     public void Spinelash_goes_down_the_closer_gold_line(float x, float line) => Assert.Equal(line, SpinelashRule.Stand(x));
 
+    [Theory]
+    [InlineData(3.2f, -5.6f, 3.6f, false)] // just stepped in, a rock 3 y away: the fight goes on
+    [InlineData(1.4f, -0.6f, 2.6f, false)]
+    [InlineData(2.9f, 3.8f, 1.5f, true)]   // where VBM still had the time and turned back
+    [InlineData(-2f, -14f, 3.9f, false)]   // the farthest spot from any rock
+    [InlineData(-2f, -14f, 2.3f, true)]
+    public void The_quicksand_is_left_in_time(float x, float z, float left, bool go)
+        => Assert.Equal(go, QuicksandRule.MustGo(new(-300 + x, -300 + z), left));
+
+    [Fact]
+    public void Out_of_the_quicksand_onto_the_nearest_rock()
+        => Assert.Equal(new System.Numerics.Vector2(-292.6f, -293f), QuicksandRule.Rock(new(-295.1f, -294.5f)));
+
     [Fact]
     public void The_reset_line_is_counted_from_the_way_in()
     {
