@@ -8,6 +8,22 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.3", "Better dodges, safer tanks", [
+            new(NoteKind.Improved, "Ornamental Leafman (floor 10): Barkbalm, Steel, Strength and the Warrior's burst are used so its adds die before they enrage."),
+            new(NoteKind.Fixed, "Floors with a hidden map no longer stop the run."),
+            new(NoteKind.Improved, "Votive candelabras are lit on deep floors too, once the monsters asleep next to them are dead."),
+            new(NoteKind.Improved, "The bot moves away from monsters that blow up once dead."),
+            new(NoteKind.Fixed, "Tanks use their upgraded defensives past level 82 and 92."),
+            new(NoteKind.Fixed, "Warriors no longer leap over a possible trap with Primal Rend."),
+            new(NoteKind.Improved, "Tanks pull smaller packs from floor 61, where monsters hit much harder."),
+            new(NoteKind.Improved, "Regeneration potions from floor 71 are only used when the fight hurts."),
+            new(NoteKind.Fixed, "Attacks that come in two parts: the bot no longer walks back in before the second one lands."),
+            new(NoteKind.Improved, "When two attacks overlap, it picks the way out that is clear of both, or stuns one of them."),
+            new(NoteKind.Improved, "Bosses up to floor 50: tanks and melee keep hitting until it's really time to move."),
+            new(NoteKind.Improved, "Interrupts and stuns are saved for the attacks that need them, and only used in reach."),
+            new(NoteKind.Fixed, "No more waiting in an empty room when possible traps surround the way on."),
+            new(NoteKind.Fixed, "A trip out for potions always comes back with some."),
+        ]),
         new("0.1.2", "Better footwork, fewer lost coffers", [
             new(NoteKind.Fixed, "Traverse Antlion (floors 47-49): the bot stays out of the way when its charge comes back."),
             new(NoteKind.Improved, "Traverse Tolba (floors 43-46): fought one at a time and from range, up close only while it casts or is witched."),
