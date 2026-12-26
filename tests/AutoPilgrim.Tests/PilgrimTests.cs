@@ -266,4 +266,10 @@ public class IncensePolicyTests
         Assert.Equal(3, EntryMenu.ResetLine(menu));
         Assert.Equal(-1, EntryMenu.ResetLine(menu[..7]));
     }
+
+    [Theory]
+    [InlineData(26, 6)]
+    [InlineData(60, 6)]
+    [InlineData(61, 4)]
+    public void Anointed_takes_bigger_packs_and_fewer_past_60(int floor, int pack) => Assert.Equal(pack, AnointedRule.Pack(floor));
 }
