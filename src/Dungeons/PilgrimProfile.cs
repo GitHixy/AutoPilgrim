@@ -88,7 +88,7 @@ public sealed class PilgrimProfile : IDungeonProfile
     public string PotionName => "Pilgrim's Potion";
     // Ose Wyd runs the exchange from a talk script: its shop has no name of its own.
     public string PotionMenuEntry => "Exchange artifacts";
-    // Twenty for one Illumed Aetherpool Glass, bought; from 71 no more of them turn up and one should be running in every fight.
+    // Twenty for one Illumed Aetherpool Glass, bought; from 71 no more of them turn up.
     public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (20, 0, 60);
     public bool PotionsDrop => false;
     public bool SilverHoldsStones => true;
@@ -109,7 +109,7 @@ public sealed class PilgrimProfile : IDungeonProfile
         [9] = new("Traps", "a trap in every room", true),
         [10] = new("No map", "the map is hidden, until a Sight or a Mazeroot", true),
     };
-    public int PotionsFreelyFrom => 71;
+    public int PotionsSoonerFrom => 71;
     public uint InstantPotionItem => 47701;
     public string InstantPotionName => "Ultra-Potion";
 
