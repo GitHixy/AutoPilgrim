@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.5", "Front, then behind", [
+            new(NoteKind.Fixed, "Creeping Combination and Poison Pollen Pair: the second cone, behind the monster, is dodged too."),
+            new(NoteKind.Fixed, "The HP you lose when a trap's transformation wears off is no longer blamed on a monster."),
+        ]),
         new("0.1.4", "Out of the quicksand", [
             new(NoteKind.Fixed, "Ogbunabali (floor 50): always back on a rock before the quicksand kills."),
             new(NoteKind.Fixed, "Bosses: tanks and melee no longer hold on to the boss for too long before moving to safety."),
