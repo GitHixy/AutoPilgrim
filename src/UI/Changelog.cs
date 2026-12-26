@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.15", "Idle hands", [
+            new(NoteKind.Fixed, "Warrior, on bosses: out of reach under Inner Release it stood there doing nothing. It now throws its axe until it's back in. Reported by a player."),
+            new(NoteKind.Improved, "Forgiven Spite (72-75): a tank never pulls it in as an extra, and pulls nothing in while it's on you. Reported by a player."),
+        ]),
         new("0.1.14", "Watch your step", [
             new(NoteKind.Fixed, "A walk to the next room could end right on a known trap: it now ends clear of them. Reported by a player."),
             new(NoteKind.Improved, "Two attacks at once: the narrow safe place between them is found sooner."),
