@@ -145,10 +145,11 @@ public static class PilgrimPolicy
         // Maygi: not past the seventh floor of a set, and not where every second counts.
         if (p.Floor < 71 && inSet is >= 1 and <= 7 && p.Count(Pomander.Intuition) >= 2 && fresh(Pomander.Intuition))
             return (Pomander.Intuition, "Look for the Accursed Hoard (a spare Intuition)");
-        // The next floor holds a boss, or nothing at all. Up to 30 there's time to spare.
+        // The next floor holds a boss, or nothing at all. Up to 30 there's time to spare, and two wait for the
+        // deep floors, where one saves the most.
 
         if (!lastOfSet && fresh(Pomander.Flight) && p.Floor > 30 && !c.UsedThisFloor.Contains(Pomander.Devotion)
-            && (p.Floor >= 70 || p.Count(Pomander.Flight) >= 2 || c.SetLate))
+            && (p.Floor >= 70 || p.Count(Pomander.Flight) >= 3 || c.SetLate))
             return (Pomander.Flight, "Fewer monsters on the next floor");
         if (c.UsedThisFloor.Contains(Pomander.Fortune) || c.UsedThisFloor.Contains(Pomander.Affluence)) return null;
         var affluence = !lastOfSet;

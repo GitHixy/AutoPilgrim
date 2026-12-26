@@ -196,11 +196,13 @@ public class PilgrimPolicyTests
         => Assert.Equal(Pomander.Raising, Pick(Fight(Ctx(25, (Pomander.Raising, 1)), 1, hp: 0.3f)));
 
     [Theory]
-    [InlineData(25, null)]
-    [InlineData(35, Pomander.Flight)]
-    [InlineData(39, null)]
-    public void NoFlightWhereThereIsTimeToSpare(int floor, Pomander? expected)
-        => Assert.Equal(expected, Pick(Start(Ctx(floor, (Pomander.Flight, 2)))));
+    [InlineData(25, 3, null)]
+    [InlineData(35, 2, null)]
+    [InlineData(35, 3, Pomander.Flight)]
+    [InlineData(39, 3, null)]
+    [InlineData(71, 1, Pomander.Flight)]
+    public void Two_flights_wait_for_the_deep_floors(int floor, int held, Pomander? expected)
+        => Assert.Equal(expected, Pick(Start(Ctx(floor, (Pomander.Flight, held)))));
 
     [Fact]
     public void HasteWhenTheClockRunsOut()

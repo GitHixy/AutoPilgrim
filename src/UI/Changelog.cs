@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.16", "Four kicks, not one", [
+            new(NoteKind.Fixed, "Hail of Heels (Forgiven Arrogance) hits four times, but only the first was dodged: it now stays out of the way until the last one, during other dodges too. Reported by a player."),
+            new(NoteKind.Improved, "Before floor 70, two Pomanders of Flight are saved up for the deep floors, where they save the most time. Suggested by a player."),
+        ]),
         new("0.1.15", "Idle hands", [
             new(NoteKind.Fixed, "Warrior, on bosses: out of reach under Inner Release it stood there doing nothing. It now throws its axe until it's back in. Reported by a player."),
             new(NoteKind.Improved, "Forgiven Spite (72-75): a tank never pulls it in as an extra, and pulls nothing in while it's on you. Reported by a player."),
