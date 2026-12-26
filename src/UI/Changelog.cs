@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.12", "Not without Holmgang", [
+            new(NoteKind.Improved, "Tanks, from floor 71: still inside an area as it lands, the invulnerability goes up in the last second, whatever HP is left."),
+            new(NoteKind.Fixed, "Stopped by something solid on the way out of a cone (Dark II, 81-83): another way out instead of pushing against it."),
+        ]),
         new("0.1.11", "Through the door", [
             new(NoteKind.Fixed, "Standing still in the opening between two rooms: after five seconds it walks on into the room it was coming to."),
             new(NoteKind.Fixed, "Getting stuck no longer makes it leave every coffer on the floor, only when one is near enough to be the cause."),
