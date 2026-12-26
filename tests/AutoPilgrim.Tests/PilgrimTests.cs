@@ -103,6 +103,30 @@ public class PilgrimPolicyTests
         return c;
     }
 
+    [Theory]
+    [InlineData(250, 3, true)]    // four minutes left and three held: gone halfway through the fight
+    [InlineData(450, 3, false)]
+    [InlineData(300, 1, false)]
+    [InlineData(200, 1, true)]
+    public void SteelLastsTheWholeBoss(float left, int held, bool renewed)
+    {
+        var c = Ctx(10, (Pomander.Steel, held));
+        c.SteelLeft = left;
+        c.BossBuffsDone = false;
+        Assert.Equal(renewed, Pick(c) == Pomander.Steel);
+    }
+
+    [Fact]
+    public void AnotherSteelWhenTheBossOutlivesTheFirst()
+    {
+        var c = Fight(Ctx(10, (Pomander.Steel, 1)), 1);
+        c.BossEngaged = true;
+        c.UsedThisFloor.Add(Pomander.Steel);
+        Assert.Equal(Pomander.Steel, Pick(c));
+        c.SteelLeft = 30;
+        Assert.Null(Pick(c));
+    }
+
     private static Pomander? Pick(PomanderContext c) => PilgrimPolicy.Decide(c)?.Pomander;
 
     [Fact]
@@ -201,8 +225,9 @@ public class IncensePolicyTests
     private static int? Slot(byte[] stones, StoneMoment m) => IncensePolicy.Decide(stones, m)?.Slot;
 
     [Theory]
-    [InlineData(10, 1, false, null)]
-    [InlineData(10, 1, true, 0)]
+    [InlineData(10, 1, false, 0)]      // its adds are too much without the fairy
+    [InlineData(20, 1, false, null)]
+    [InlineData(20, 1, true, 0)]
     [InlineData(50, 1, false, 0)]
     [InlineData(90, 1, false, null)]   // the last one is for 99
     [InlineData(90, 2, false, 0)]

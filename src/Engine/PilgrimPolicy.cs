@@ -33,6 +33,8 @@ public static class PilgrimPolicy
             Pomander.Strength => c.StrengthLeft > 120,
             _ => false,
         };
+        // A boss can take eight minutes, as long as one lasts: with another to spare it's renewed for nearly any gap.
+        bool LastsTheBoss(Pomander x) => (x == Pomander.Steel ? c.SteelLeft : c.StrengthLeft) > (p.Count(x) >= 2 ? 420 : 240);
         // Witching for each new pack, never two on the same one.
         bool WitchingReady() => Has(Pomander.Witching)
                                 && (!c.UsedThisFloor.Contains(Pomander.Witching)
@@ -69,6 +71,13 @@ public static class PilgrimPolicy
             && (c.BadEnchantment || (p.Floor > 60 && c.Gloom)))
             return (Pomander.Serenity, "Bad floor enchantment");
 
+        // The one it started with ran out and the boss is still up.
+        if (c.InCombat && p.IsBossFloor && c.BossEngaged && cfg.PomanderBuffsOnBoss && !c.AllWitched)
+        {
+            if (Has(Pomander.Steel) && c.SteelLeft <= 0) return (Pomander.Steel, "The boss is still up");
+            if (Has(Pomander.Strength) && c.StrengthLeft <= 0) return (Pomander.Strength, "The boss is still up");
+        }
+
         if (c.InCombat) return null;
 
         // The set's boss isn't pulled without one, and it stays until a KO uses it or the set ends: armed early costs nothing.
@@ -80,8 +89,8 @@ public static class PilgrimPolicy
         {
             if (c.BossEngaged || c.BossBuffsDone || p.Floor == 100 || !cfg.PomanderBuffsOnBoss) return null;
             // They're found often enough for every boss, all three at once (Enlil).
-            if (Fresh(Pomander.Steel) && !Lasts(Pomander.Steel)) return (Pomander.Steel, "Boss ahead");
-            if (Fresh(Pomander.Strength) && !Lasts(Pomander.Strength)) return (Pomander.Strength, "Boss ahead");
+            if (Fresh(Pomander.Steel) && !LastsTheBoss(Pomander.Steel)) return (Pomander.Steel, "Boss ahead");
+            if (Fresh(Pomander.Strength) && !LastsTheBoss(Pomander.Strength)) return (Pomander.Strength, "Boss ahead");
             // The bleed of the boss on 80 is what kills there (Maygi).
             if (p.Floor == 80 && Fresh(Pomander.Purification)) return (Pomander.Purification, "Its bleed: blocked once");
             return Fresh(Pomander.Haste) ? (Pomander.Haste, "Boss ahead") : null;

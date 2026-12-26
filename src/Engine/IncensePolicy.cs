@@ -28,9 +28,10 @@ public static class IncensePolicy
             if (m.InCombat) return null;
             if (m.Floor == 99)
                 return barks > 0 ? (Slot(Barkbalm), "the last boss") : Slot(Mazeroot) >= 0 ? (Slot(Mazeroot), "the last boss, and no Barkbalm") : null;
-            // Up to 20 they die fast enough; on 90 one has to be left for 99.
+            // The boss of 10 is the exception up to 20: its adds have to die in twenty seconds, and the fairy sees to that.
+            // The others there die fast enough; on 90 one has to be left for 99.
             var spare = barks >= 2 || m.Floor < 90;
-            return barks > 0 && spare && (m.Floor > 20 || held == stones.Length || m.SetLate) ? (Slot(Barkbalm), "the boss ahead") : null;
+            return barks > 0 && spare && (m.Floor > 20 || m.Floor == 10 || held == stones.Length || m.SetLate) ? (Slot(Barkbalm), "the boss ahead") : null;
         }
 
         // The ones for a floor. Barkbalm only where another is left.
