@@ -31,6 +31,8 @@ public sealed class PilgrimProfile : IDungeonProfile
     // Maygi's and Enlil's handbooks: past 50 almost every marked area kills, from 61 a second monster is trouble for
     // anyone but a tank, from 71 plain attacks count and the monsters start blowing up as they die.
     public int DeepFloor => 71;
+    // Plain attacks double from 60 to 61 (about 10,000 to 21,000) and stay there to 99.
+    public int HardAloneFrom => 61;
     public int PairsApartFrom => 61;
     public int AreasKillFrom => 51;
 
