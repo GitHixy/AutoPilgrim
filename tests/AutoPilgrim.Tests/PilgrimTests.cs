@@ -316,4 +316,14 @@ public class IncensePolicyTests
     [InlineData(60, 6)]
     [InlineData(61, 4)]
     public void Anointed_takes_bigger_packs_and_fewer_past_60(int floor, int pack) => Assert.Equal(pack, AnointedRule.Pack(floor));
+
+    [Theory]
+    [InlineData(-2f, 0f, false)]  // still casting: it would run out before the last knockback
+    [InlineData(0f, 0f, true)]
+    [InlineData(0f, 3f, true)]    // the immunity up now ends too soon
+    [InlineData(0f, 9f, false)]
+    [InlineData(2f, 5.2f, false)] // covered to the end
+    [InlineData(5f, 0f, false)]   // only the last one left at most
+    public void Arms_length_covers_a_row_of_knockbacks(float sinceEnd, float immuneFor, bool press)
+        => Assert.Equal(press, KnockbackStreakRule.Press(sinceEnd, immuneFor));
 }

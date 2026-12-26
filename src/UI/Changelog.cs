@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.17", "Feet on the ground", [
+            new(NoteKind.Improved, "Traverse Rider (81-85): Arm's Length is kept for Valfodr, which throws you up to three times in a row, and goes up as the cast ends. Reported by a player."),
+            new(NoteKind.Improved, "Tanks fight a Traverse Rider alone: it's never pulled in as an extra, and nothing else is pulled in while one is on you. Reported by a player."),
+        ]),
         new("0.1.16", "Four kicks, not one", [
             new(NoteKind.Fixed, "Hail of Heels (Forgiven Arrogance) hits four times, but only the first was dodged: it now stays out of the way until the last one, during other dodges too. Reported by a player."),
             new(NoteKind.Improved, "Before floor 70, two Pomanders of Flight are saved up for the deep floors, where they save the most time. Suggested by a player."),

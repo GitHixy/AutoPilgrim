@@ -37,7 +37,9 @@ public sealed class PilgrimProfile : IDungeonProfile
     public int AreasKillFrom => 51;
 
     // Forgiven Spite (72-75): both halves of its Circles of Ablution take more than a tank's whole HP.
-    public uint[] FoughtAlone { get; } = [14193];
+    // Traverse Rider (81-85): Valfodr throws us into whatever the others are casting.
+    public uint[] FoughtAlone { get; } = [14193, 14206];
+    public (uint Monster, uint Cast) KnockbackStreak => (14206, 43319);
 
     // The Ornamental Leafman's shrublets: half a second after its Leafmash, each hits every 1.8 s for up to a quarter of
     // a tank's HP, and stuns.
