@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.9", "Don't move", [
+            new(NoteKind.Fixed, "Passions' Heat (Invoked Succubus, 84-86): it stands perfectly still, with no target and no action, until the debuff that kills whoever moves is gone."),
+            new(NoteKind.Fixed, "Maul (Traverse Gnoll, 81-83): the interrupt is kept ready for it, and a tank's invulnerability goes up behind a wall too."),
+        ]),
         new("0.1.8", "Lessons from your reports", [
             new(NoteKind.Fixed, "A gaze and a ground attack together: it no longer looks away so long that the other one lands."),
             new(NoteKind.Fixed, "An open exit behind possible traps: from 90% HP it walks out instead of waiting for minutes."),

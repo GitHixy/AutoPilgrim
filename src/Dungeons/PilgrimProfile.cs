@@ -98,6 +98,8 @@ public sealed class PilgrimProfile : IDungeonProfile
     // Twenty for one Illumed Aetherpool Glass, bought; from 71 no more of them turn up.
     public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (20, 0, 60);
     public bool PotionsDrop => false;
+    /// <summary>The Traverse Gnoll's Maul (81-83) kills from full HP: the interrupt must not be gone on a Void Blizzard.</summary>
+    public bool KeepInterrupt => true;
     public bool SilverHoldsStones => true;
     // Enlil: coffers raise the aetherpool up to 70, and from 71 no more. Past 60 a second monster is too much for a detour.
     public (int From, int To) SilverHunt => (31, 60);
