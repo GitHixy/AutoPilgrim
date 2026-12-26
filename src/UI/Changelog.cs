@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.13", "Notes for EchoAI", [
+            new(NoteKind.Added, "Fight recordings also hold what the plugin chose to do and what it had at that moment, for EchoAI to learn from. EchoAI still only watches. Settings turn the recordings off."),
+        ]),
         new("0.1.12", "Not without Holmgang", [
             new(NoteKind.Improved, "Tanks, from floor 71: still inside an area as it lands, the invulnerability goes up in the last second, whatever HP is left."),
             new(NoteKind.Fixed, "Stopped by something solid on the way out of a cone (Dark II, 81-83): another way out instead of pushing against it."),
