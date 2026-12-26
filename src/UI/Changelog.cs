@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.18", "The short way out", [
+            new(NoteKind.Fixed, "A dodge could leave a safe spot and run through the attack to get behind the monster. With no time for that it now takes the nearest way out."),
+            new(NoteKind.Fixed, "Tanks, boss 10: the invulnerability no longer goes up half a second after another big defensive. Used up like that, it was missing at the end of the fight."),
+            new(NoteKind.Fixed, "Passions' Heat (84-86): if another attack is about to land on you, it gets out of that first and only then stands still. Reported by a player."),
+            new(NoteKind.Improved, "Tanks fight an Invoked Succubus or Humbaba alone: never pulled in as an extra, and nothing else pulled in while one is on you. Reported by a player."),
+            new(NoteKind.Improved, "Tanks, floors 61-70: still inside an area as it lands, under 85% HP, the invulnerability goes up in the last second."),
+        ]),
         new("0.1.17", "Feet on the ground", [
             new(NoteKind.Improved, "Traverse Rider (81-85): Arm's Length is kept for Valfodr, which throws you up to three times in a row, and goes up as the cast ends. Reported by a player."),
             new(NoteKind.Improved, "Tanks fight a Traverse Rider alone: it's never pulled in as an extra, and nothing else is pulled in while one is on you. Reported by a player."),
