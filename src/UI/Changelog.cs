@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.11", "Through the door", [
+            new(NoteKind.Fixed, "Standing still in the opening between two rooms: after five seconds it walks on into the room it was coming to."),
+            new(NoteKind.Fixed, "Getting stuck no longer makes it leave every coffer on the floor, only when one is near enough to be the cause."),
+            new(NoteKind.Fixed, "Two attacks at once: it no longer steps back into the first one, about to land, to leave the second."),
+            new(NoteKind.Fixed, "Thrown by a knockback in the middle of a dodge (Flinging Charge, 77): a new way out from where it lands."),
+        ]),
         new("0.1.10", "By candlelight", [
             new(NoteKind.Fixed, "Votive candelabras: it stands still from the moment the lighting starts, instead of interrupting it with another step."),
             new(NoteKind.Added, "A form given by a candelabra is dropped once the Pylon is open, to open a gold coffer or a useful silver one close by."),
