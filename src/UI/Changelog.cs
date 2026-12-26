@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.10", "By candlelight", [
+            new(NoteKind.Fixed, "Votive candelabras: it stands still from the moment the lighting starts, instead of interrupting it with another step."),
+            new(NoteKind.Added, "A form given by a candelabra is dropped once the Pylon is open, to open a gold coffer or a useful silver one close by."),
+            new(NoteKind.Fixed, "Standing in a doorway with no trap around: it walks on to another monster or to the open Pylon the first time, instead of coming back to the same spot."),
+        ]),
         new("0.1.9", "Don't move", [
             new(NoteKind.Fixed, "Passions' Heat (Invoked Succubus, 84-86): it stands perfectly still, with no target and no action, until the debuff that kills whoever moves is gone."),
             new(NoteKind.Fixed, "Maul (Traverse Gnoll, 81-83): the interrupt is kept ready for it, and a tank's invulnerability goes up behind a wall too."),
