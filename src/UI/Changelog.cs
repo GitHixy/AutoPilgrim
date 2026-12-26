@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.14", "Watch your step", [
+            new(NoteKind.Fixed, "A walk to the next room could end right on a known trap: it now ends clear of them. Reported by a player."),
+            new(NoteKind.Improved, "Two attacks at once: the narrow safe place between them is found sooner."),
+            new(NoteKind.Improved, "Floors 61-70: Pilgrim's Potions go in sooner, as from 71: under 75% HP with three or more on you, about 67% with two, 50% with one, as long as enough are left for the set."),
+        ]),
         new("0.1.13", "Notes for EchoAI", [
             new(NoteKind.Added, "Fight recordings also hold what the plugin chose to do and what it had at that moment, for EchoAI to learn from. EchoAI still only watches. Settings turn the recordings off."),
         ]),

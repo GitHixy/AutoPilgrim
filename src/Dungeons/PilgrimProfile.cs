@@ -118,7 +118,7 @@ public sealed class PilgrimProfile : IDungeonProfile
         [9] = new("Traps", "a trap in every room", true),
         [10] = new("No map", "the map is hidden, until a Sight or a Mazeroot", true),
     };
-    public int PotionsSoonerFrom => 71;
+    public int PotionsSoonerFrom => 61;
     public uint InstantPotionItem => 47701;
     public string InstantPotionName => "Ultra-Potion";
 
