@@ -71,8 +71,8 @@ public static class PilgrimPolicy
 
         if (c.InCombat) return null;
 
-        // They stop dropping after 79 (Enlil): the last one is only armed from 61, where one mistake ends the run.
-        if (title && !c.RaisingArmed && Fresh(Pomander.Raising) && (p.Floor >= 61 || p.Count(Pomander.Raising) >= 2))
+        // The set's boss isn't pulled without one, and it stays until a KO uses it or the set ends: armed early costs nothing.
+        if (title && !c.RaisingArmed && Fresh(Pomander.Raising))
             return (Pomander.Raising, "A second life ready");
 
         // ------------------------------------------------------------ boss floor, before the pull

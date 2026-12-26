@@ -157,11 +157,15 @@ public class PilgrimPolicyTests
     }
 
     [Theory]
-    [InlineData(45, 1, null)]
-    [InlineData(45, 2, Pomander.Raising)]
-    [InlineData(65, 1, Pomander.Raising)]
-    public void TheLastRaisingIsKeptForTheDeepFloors(int floor, int count, Pomander? expected)
-        => Assert.Equal(expected, Pick(Ctx(floor, (Pomander.Raising, count))));
+    [InlineData(45, false, Pomander.Raising)]
+    [InlineData(65, false, Pomander.Raising)]
+    [InlineData(65, true, null)]
+    public void ARaisingGoesOnAsSoonAsWeHaveOne(int floor, bool armed, Pomander? expected)
+    {
+        var c = Ctx(floor, (Pomander.Raising, 1));
+        c.RaisingArmed = armed;
+        Assert.Equal(expected, Pick(c));
+    }
 
     [Fact]
     public void ButItsUsedOnAnyFloorBeforeDying()
