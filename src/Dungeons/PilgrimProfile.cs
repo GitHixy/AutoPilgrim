@@ -36,6 +36,9 @@ public sealed class PilgrimProfile : IDungeonProfile
     public int PairsApartFrom => 61;
     public int AreasKillFrom => 51;
 
+    // Forgiven Spite (72-75): both halves of its Circles of Ablution take more than a tank's whole HP.
+    public uint[] FoughtAlone { get; } = [14193];
+
     // The Ornamental Leafman's shrublets: half a second after its Leafmash, each hits every 1.8 s for up to a quarter of
     // a tank's HP, and stuns.
     public uint AddsEnrageAfter(int floor) => floor == 10 ? 44055u : 0u;
