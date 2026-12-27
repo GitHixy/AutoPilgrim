@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.37", "A room of mimics", [
+            new(NoteKind.Changed, "The pomander of Alteration was never used, so with three held the next one stayed in its coffer. On title runs one of three is now used when the next floor is among floors up to 58: it turns one room there into mimics or mandragoras. Never before a boss, never with a Flight or a Devotion, and not when the set runs late."),
+            new(NoteKind.Improved, "On a floor changed that way a Fortune goes first, so the mimics can leave coffers."),
+            new(NoteKind.Improved, "Tanks pull nothing more in while they fight a mimic."),
+            new(NoteKind.Improved, "The mandragoras an Alteration makes never attack first, so it no longer goes round them or counts them as guards."),
+        ]),
         new("0.1.36", "One at a time down there", [
             new(NoteKind.Changed, "Tanks now always fight one monster at a time from floor 71, however many defensives are ready. In the recorded runs packs there were no faster per monster, and with four or more on them tanks often died. With the Anointed effect of a candelabra they still take packs."),
         ]),

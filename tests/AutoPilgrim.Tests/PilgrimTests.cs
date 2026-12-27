@@ -241,6 +241,20 @@ public class PilgrimPolicyTests
         c.Palace.Floor = 47; // the boss's
         Assert.Null(Pick(c));
     }
+
+    [Theory]
+    [InlineData(5, 3, true)]
+    [InlineData(9, 3, false)]  // a boss next
+    [InlineData(35, 2, false)] // kept until one is spare
+    [InlineData(57, 3, true)]
+    [InlineData(58, 3, false)]
+    [InlineData(75, 3, false)]
+    public void A_spare_alteration_changes_a_room_of_the_next_floor(int floor, int count, bool used)
+    {
+        var c = Ctx(floor, (Pomander.Alteration, count));
+        c.FloorStartDone = false;
+        Assert.Equal(used, Pick(c) == Pomander.Alteration);
+    }
 }
 
 public class IncensePolicyTests
