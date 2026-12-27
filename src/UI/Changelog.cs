@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.32", "Gold after getting stuck", [
+            new(NoteKind.Fixed, "Getting stuck near a coffer switched off all the coffers of that floor, gold ones in other rooms included. Now only those within 20 yalms of that spot are left, and the others we come by are opened. Reported by a player."),
+        ]),
         new("0.1.31", "A burst for the shrublets", [
             new(NoteKind.Fixed, "Machinist against the Ornamental Leafman (floor 10): the tools, the Queen and Hypercharge went off on the boss seconds before its shrublets appeared, and the ones left alive enraged and killed. Now they're kept for the shrublets, as a Warrior's burst already was."),
         ]),
