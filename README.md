@@ -27,7 +27,7 @@ It shares its core with [AutoPalace](https://github.com/GitHixy/AutoPalace) (Pal
 | Plugin | Why |
 | --- | --- |
 | **BossMod (VBM)** | Fights, dodges and explores each floor, with its Deep Dungeon AI and a module for each of the ten bosses. |
-| **vnavmesh** | Walks to Vanthau, Tyr Marn and Ose Wyd in Il Mheg, and around boss arenas. |
+| **Mapping the Realm** (2.0 or later) | Walks to Vanthau, Tyr Marn and Ose Wyd in Il Mheg, around boss arenas, and every route AutoPilgrim plans on the floors. It takes the place of vnavmesh: turn that one off. If you only have vnavmesh, that still works. Repository: `https://love.puni.sh/ment.json` |
 | **Palantir** | Known trap locations, so VBM and the bot's own walks steer around them. A map made by the players themselves fills in what it doesn't have. |
 
 Pilgrim's Traverse needs the quests that start with *Pilgrimage of Light* in the Crystarium (level 91).

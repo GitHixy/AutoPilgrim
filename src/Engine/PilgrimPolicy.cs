@@ -47,6 +47,8 @@ public static class PilgrimPolicy
         var bigPull = c.TankPacks ? c.Aggro >= 5 || (c.Aggro >= 4 && c.HpRatio < 0.5f) || (c.Aggro >= 3 && c.HpRatio < 0.4f) : c.Aggro >= 3;
         if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor && WitchingReady())
             return (Pomander.Witching, $"{c.Aggro} enemies on us");
+        if (cfg.PomanderEmergency && c.SpareWitching && WitchingReady())
+            return (Pomander.Witching, $"{c.Aggro} enemies on us: one of three Witchings");
         if (cfg.PomanderEmergency && c.InCombat && c.HpRatio < c.Plan.EmergencyHp)
         {
             if (title && !c.RaisingArmed && Has(Pomander.Raising))
