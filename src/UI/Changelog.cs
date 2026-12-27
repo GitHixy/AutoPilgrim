@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.36", "One at a time down there", [
+            new(NoteKind.Changed, "Tanks now always fight one monster at a time from floor 71, however many defensives are ready. In the recorded runs packs there were no faster per monster, and with four or more on them tanks often died. With the Anointed effect of a candelabra they still take packs."),
+        ]),
         new("0.1.35", "Everyone's burst for the shrublets", [
             new(NoteKind.Improved, "The Ornamental Leafman (floor 10) is the boss that kills the most runs: its shrublets enrage if they aren't dead by the end of Leafmash. Warrior and Machinist already kept their burst for them; now every job but White Mage and Scholar does, so it no longer goes off on the boss seconds before they can be hit."),
             new(NoteKind.Fixed, "Turned into a mudball or a bomb, it went to light the floor's candelabra and stood there trying, which no form can do. It now goes on to the next monster, and lights it in its own shape once the Pylon is open."),
