@@ -46,6 +46,10 @@ Pilgrim's Traverse needs the quests that start with *Pilgrimage of Light* in the
 - **Incense**: *Barkbalm* for the bosses from 30, the last one kept for floor 99. *Poisonfruit* and *Mazeroot* for a fight being lost, floors 95-98, and an ordinary floor when all three slots are full.
 - **Votive candelabras** are lit on the way, and the mudball and the bomb they turn you into are played for you.
 
+## Cinematic camera
+
+Pick a key in Settings, *BossMod and feedback*, and press it to watch the bot as a film: the camera cuts from shot to shot, the interface goes away, and what stays is the numbers of the fight, your HP and the target's, and a panel with what the bot is doing. Press it again to go back. Only the picture changes; the bot plays on as it would. [HitSpark](https://github.com/GitHixy/HitSpark)'s numbers stay visible too, from its version 0.10.1.
+
 ## Anonymous stats
 
 By default the plugin sends each floor it plays to the plugin site (job, floor, time, lowest HP, kills, deaths and their cause, pomanders, aetherpool, how many trap spots Palantir knows, and which of a fixed list of plugins that could get in the way are loaded, no others), and says when a run is going. With each floor goes a recording of its fights, about 6 KB: where you and the monsters stood, what was cast, HP, the effects on you, the hits you took, the skills and items you used, what you held and what the plugin chose to do. The recordings also train EchoAI, the plugin's own model: it runs on your PC and watches every fight for danger. When it warns, a tank's short defensive and a spare instant potion go in sooner; it'll be trusted with more once it has learned enough. No other player is ever in it. A random id tells installations apart. Your character name, world and chat are never sent. Turn it all off in Settings with "Share anonymous stats", or only the recordings with "Share fight recordings". "Report a bug" sends what you write there, with the plugin's log if you leave it on, only when you press Send.
