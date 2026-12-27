@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.31", "A burst for the shrublets", [
+            new(NoteKind.Fixed, "Machinist against the Ornamental Leafman (floor 10): the tools, the Queen and Hypercharge went off on the boss seconds before its shrublets appeared, and the ones left alive enraged and killed. Now they're kept for the shrublets, as a Warrior's burst already was."),
+        ]),
         new("0.1.30", "The other way round", [
             new(NoteKind.Fixed, "Floors 76-79 and 86-89: Forgiven Corruption's Rolling Barrage and Invoked Baal's Incinerating Lahar kill from full HP, 45 yalms all around, and are cast while nobody fights them. The plugin didn't know them. Now it hides behind a wall, and with none in reach it pulls the caster, which ends the attack."),
             new(NoteKind.Fixed, "Damage dealers and healers: when pulling one monster out of a group from range failed, it walked into the group instead. Now it stays out, and Machinist, Bard and Dancer send the first shot themselves when VBM doesn't."),
