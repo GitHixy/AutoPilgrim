@@ -165,6 +165,19 @@ public class PilgrimPolicyTests
     }
 
     [Theory]
+    [InlineData(38, 400, 0, Pomander.Strength)]
+    [InlineData(38, 480, 0, null)]      // the boss may still need it
+    [InlineData(38, 400, 300, null)]    // one is running already
+    [InlineData(40, 400, 0, null)]      // the boss floor has its own rule
+    public void The_last_strength_goes_when_it_covers_the_rest_of_the_set(int floor, int setLeft, int running, Pomander? expected)
+    {
+        var c = Ctx(floor, (Pomander.Strength, 1));
+        c.SetLeft = setLeft;
+        c.StrengthLeft = running;
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Theory]
     [InlineData(91, 1, false, Pomander.Devotion)]
     [InlineData(96, 1, false, Pomander.Devotion)]
     [InlineData(97, 3, true, null)]        // no votive on 98
