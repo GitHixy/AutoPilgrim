@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.23", "The Warrior's big hits", [
+            new(NoteKind.Fixed, "Warrior: Primal Rend was kept to its last seconds, so off the bosses it was lost about half the time, and Primal Ruination with it. Now they go as soon as they're ready next to the target, still never over a possible trap or under an attack about to land."),
+            new(NoteKind.Fixed, "Passions' Heat (84-86): an attack that starts just as we stop for it, like the Traverse Cama's Claw and Tail, kills. Now we get out of it first, and a tank still in it uses the invulnerability before the debuff lands."),
+        ]),
         new("0.1.22", "A card, not a window", [
             new(NoteKind.Improved, "What's new after an update is now a small card in the bottom right corner that leaves by itself, never in a fight. Settings, After an update: the card, the full window, or nothing. Suggested by a player."),
             new(NoteKind.Fixed, "With a required plugin missing, the main window opened at every login. Now the card says which one, and the window opens only if you ask."),
