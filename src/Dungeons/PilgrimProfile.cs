@@ -36,6 +36,7 @@ public sealed class PilgrimProfile : IDungeonProfile
     // Plain attacks double from 60 to 61 (about 10,000 to 21,000) and stay there to 99.
     public int HardAloneFrom => 61;
     public int TankAloneFrom => 71;
+    public int TankCrowdsFrom => 61;
     public int PairsApartFrom => 61;
     public int AreasKillFrom => 51;
 
