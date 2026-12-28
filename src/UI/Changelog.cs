@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.55", "Short steps in boss fights", [
+            new(NoteKind.Fixed, "Boss fights: since the last few versions, short dodges made by the plugin could be cancelled as soon as they began."),
+        ]),
         new("0.1.54", "Traverse Talos's ring", [
             new(NoteKind.Fixed, "Traverse Talos (61-69): moving a fight away from a patrol or from sleeping monsters could walk you into Subduction, the ring that follows Accelerate "
                 + "with no cast bar and kills from full HP. The character now stays put for the dodge until the ring is over."),
