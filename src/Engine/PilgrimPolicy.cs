@@ -84,7 +84,7 @@ public static class PilgrimPolicy
         if (c.InCombat) return null;
 
         // The set's boss isn't pulled without one, and it stays until a KO uses it or the set ends: armed early costs nothing.
-        if (title && !c.RaisingArmed && Fresh(Pomander.Raising))
+        if (cfg.PomanderRaisingOnBoss && title && !c.RaisingArmed && Fresh(Pomander.Raising))
             return (Pomander.Raising, "A second life ready");
 
         // ------------------------------------------------------------ boss floor, before the pull
