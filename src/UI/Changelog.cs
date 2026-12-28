@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.45", "Going up to the Tolba", [
+            new(NoteKind.Fixed, "Traverse Tolba (floors 43-46), tanks and melee: while it casts, the bot is meant to walk up and hit it, but it often stopped before it got there and stood waiting. Another part of the plugin cancelled the walk. Now it goes all the way in."),
+        ]),
         new("0.1.44", "Shields for four more jobs", [
             new(NoteKind.Added, "Reaper, Summoner, Samurai and Pictomancer now use their own shield in every fight: Arcane Crest, Radiant Aegis, "
                 + "Third Eye (Tengentsu) and Tempera Coat. Before, plain attacks never set them off. Asked by a player."),
