@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.54", "Traverse Talos's ring", [
+            new(NoteKind.Fixed, "Traverse Talos (61-69): moving a fight away from a patrol or from sleeping monsters could walk you into Subduction, the ring that follows Accelerate "
+                + "with no cast bar and kills from full HP. The character now stays put for the dodge until the ring is over."),
+        ]),
         new("0.1.53", "Tanks let monsters sleep", [
             new(NoteKind.Fixed, "Tanks: Reprisal no longer goes off with a monster asleep in its reach, which it woke up. Area attacks wait too while two or more sleep in reach. Reported by a player."),
         ]),
