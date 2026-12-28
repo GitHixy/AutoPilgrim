@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.56", "Home after the run", [
+            new(NoteKind.Added, "After a lost title run, or at the end of a run plan, the bot can stop and go home, to an inn you pick or to your Free Company's house. It needs Mapping the Realm. It's new and hasn't been tried in every city yet: if a trip fails, it stays where it is and says so."),
+            new(NoteKind.Fixed, "The dungeon's last floor now counts as cleared when you use its exit yourself with the bot running."),
+        ]),
         new("0.1.55", "Short steps in boss fights", [
             new(NoteKind.Fixed, "Boss fights: since the last few versions, short dodges made by the plugin could be cancelled as soon as they began."),
         ]),
