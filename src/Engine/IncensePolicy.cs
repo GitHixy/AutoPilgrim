@@ -16,6 +16,12 @@ public static class IncensePolicy
     /// <summary>From here on a title climb's last Barkbalm is floor 99's: no boss, clock or lost fight takes it.</summary>
     private const int KeptFrom = 61;
 
+    /// <summary>
+    /// The boss whose adds enrage: none of 49 fights with a Barkbalm was lost there, 16 of 56 without one were, 12 of
+    /// those with a Mazeroot or a Poisonfruit still in the bag.
+    /// </summary>
+    private const int ShrubletFloor = 10;
+
     /// <summary>The slot to use now and why; null for none.</summary>
     /// <param name="stones">Which incense each slot holds, 0 for none.</param>
     public static (int Slot, string Why)? Decide(byte[] stones, StoneMoment m)
@@ -28,15 +34,19 @@ public static class IncensePolicy
 
         if (m.Boss)
         {
-            // The fairies take a cast: before the pull.
-            if (m.InCombat) return null;
+            // Poisonfruit's ten seconds without harm cover the shrublets' enrage. The fairies take a cast: before the pull.
+            if (m.InCombat)
+                return m.Floor == ShrubletFloor && Slot(Poisonfruit) >= 0 && (m.AddsEnraging || m.Dying)
+                    ? (Slot(Poisonfruit), m.AddsEnraging ? "the shrublets are about to enrage" : $"HP {m.HpRatio:P0} on the boss") : null;
             if (m.Floor == 99)
                 return barks > 0 ? (Slot(Barkbalm), "the last boss") : Slot(Mazeroot) >= 0 ? (Slot(Mazeroot), "the last boss, and no Barkbalm") : null;
             // The boss of 10 is the exception up to 20: its adds have to die in twenty seconds, and the fairy sees to that.
             // The others there die fast enough. 70 and 80 without it take three or four minutes more and nobody has died there,
             // and even the slowest sets had those minutes.
+            // Mazeroot's fairy when there's no Barkbalm: it hits, heals and turns what's in front of it into harmless shrubs.
+            if (m.Floor == ShrubletFloor && barks == 0 && Slot(Mazeroot) >= 0) return (Slot(Mazeroot), "the shrublets, and no Barkbalm");
             var spare = barks >= 2 || (!keep && m.Floor < 90);
-            return barks > 0 && spare && (m.Floor > 20 || m.Floor == 10 || held == stones.Length || m.SetLate) ? (Slot(Barkbalm), "the boss ahead") : null;
+            return barks > 0 && spare && (m.Floor > 20 || m.Floor == ShrubletFloor || held == stones.Length || m.SetLate) ? (Slot(Barkbalm), "the boss ahead") : null;
         }
 
         // The ones for a floor. Barkbalm only where another is left.

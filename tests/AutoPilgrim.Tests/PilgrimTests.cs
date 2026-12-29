@@ -336,6 +336,20 @@ public class IncensePolicyTests
     }
 
     [Fact]
+    public void TheShrubletsAreFoughtWithWhatThereIs()
+    {
+        Assert.Equal(1, Slot([Poison, Bark, Maze], On(10, boss: true)));
+        Assert.Equal(1, Slot([Poison, Maze, 0], On(10, boss: true)));
+        Assert.Null(Slot([Poison, 0, 0], On(10, boss: true)));
+        var fight = On(10, boss: true, combat: true, aggro: 3, hp: 0.9f);
+        Assert.Null(Slot([Poison, 0, 0], fight));
+        Assert.Equal(0, Slot([Poison, 0, 0], fight with { AddsEnraging = true }));
+        Assert.Equal(0, Slot([Poison, 0, 0], fight with { HpRatio = 0.3f }));
+        Assert.Null(Slot([Maze, 0, 0], fight with { AddsEnraging = true }));
+        Assert.Null(Slot([Poison, 0, 0], On(20, boss: true, combat: true, aggro: 3, hp: 0.3f)));
+    }
+
+    [Fact]
     public void AFightAboutToBeLost()
     {
         Assert.Equal(1, Slot([Maze, Poison, 0], On(35, combat: true, aggro: 2, hp: 0.3f, raising: false)));
