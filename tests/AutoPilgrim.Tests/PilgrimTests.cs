@@ -245,6 +245,15 @@ public class PilgrimPolicyTests
     }
 
     [Theory]
+    [InlineData(78, 2, 2, Pomander.Haste)]
+    [InlineData(78, 1, 2, null)] // the boss's
+    [InlineData(72, 1, 2, Pomander.Haste)]
+    [InlineData(78, 2, 1, null)]
+    [InlineData(65, 2, 2, null)]
+    public void A_spare_Haste_for_two_on_us_from_71(int floor, int held, int onUs, Pomander? expected)
+        => Assert.Equal(expected, Pick(Fight(Ctx(floor, (Pomander.Haste, held)), onUs)));
+
+    [Theory]
     [InlineData(5, 3, true)]
     [InlineData(9, 3, false)]  // a boss next
     [InlineData(35, 2, false)] // kept until one is spare

@@ -37,7 +37,7 @@ Pilgrim's Traverse needs the quests that start with *Pilgrimage of Light* in the
 ## Pomanders and incense
 
 - **Witching** for every new pack of three or more, and as an emergency.
-- **Steel**, **Strength** and **Haste** before every boss; from floor 71 a spare Steel and Strength for the fights, and Haste for the kills when the set runs late.
+- **Steel**, **Strength** and **Haste** before every boss; from floor 71 a spare Steel and Strength for the fights, and Haste with two or more monsters on you, or for the kills when the set runs late.
 - **Purification** when a trap has taken your skills away, and before the boss of floor 80, whose bleed it blocks.
 - **Devotion** turns the next floor into one-hit kills: from floor 91, with three in the bag, or when the set runs late. Never where its votive can't come (the ninth floor of a set, or past 97).
 - **Raising**: a spare one kept armed, the last one from floor 61, any of them when a fight is being lost. They stop dropping after 79.

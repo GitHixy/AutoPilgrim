@@ -8,6 +8,18 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.63", "Safer on the way down", [
+            new(NoteKind.Fixed, "Hail of Heels (floors 73-76) hits the same spot four times: getting out of another attack, it now goes round that spot instead of through it."),
+            new(NoteKind.Fixed, "Under Temporary Misdirection it now dodges again instead of pulling the monster away: a knock-out on floor 59 came from that."),
+            new(NoteKind.Improved, "Tanks that take packs pull apart the monsters by the exit when one of them has to be fought alone."),
+            new(NoteKind.Fixed, "Going for a monster asleep on the way to the exit, it could pick it, drop it and pick it again several times a second. The one it chose now stays chosen."),
+            new(NoteKind.Fixed, "Running into the same wall again with the exit already open, it now walks to the exit by itself the second time, and one possible trap on the way no longer stops it."),
+            new(NoteKind.Improved, "Title runs from floor 71: a spare Haste is used with two or more monsters on you. It used to stay in the bag unless the set ran late."),
+            new(NoteKind.Improved, "Warriors, Dark Knights and Gunbreakers on the deep floors kill monsters under a Witching one at a time when there are three or more, so fewer are left when it wears off."),
+            new(NoteKind.Fixed, "Moving a fight off the path of a monster that walks about no longer stops working after a few times on the same floor."),
+            new(NoteKind.Fixed, "Hidden from one attack while another one is cast on us: it chose a way out but stood still. It now walks out of it."),
+            new(NoteKind.Fixed, "Tanks no longer walk up to a monster to interrupt it on floors where abilities are blocked: they go straight to cover."),
+        ]),
         new("0.1.62", "Hoards and coffers", [
             new(NoteKind.Fixed, "Monsters that blow up once dead (Orthos Ice Sprite, Huldu and Dreamer in the Traverse): out of reach it could walk back in towards the next monster before the explosion. It now stands still until it is over."),
             new(NoteKind.Fixed, "On its way to the Accursed Hoard it walked past sleeping monsters and only fought once attacked. They are now pulled out from range first, one at a time."),

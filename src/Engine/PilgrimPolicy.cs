@@ -69,6 +69,9 @@ public static class PilgrimPolicy
         // Behind the clock with kills to go: faster attacks.
         if (title && c.InCombat && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 1 && Spare(Pomander.Haste))
             return (Pomander.Haste, "the set's clock is running out: Haste for the kills");
+        // Two or more on us where plain attacks hurt: a spare one, instead of losing the run with it in the bag.
+        if (cfg.PomanderEmergency && title && c.InCombat && p.Floor >= 71 && !p.IsBossFloor && c.Aggro >= 2 && !c.AllWitched && Spare(Pomander.Haste))
+            return (Pomander.Haste, $"{c.Aggro} enemies on us: a spare Haste");
         // The last Serenity is kept for a no-items floor.
         if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && p.Count(Pomander.Serenity) >= (p.PassageActive ? 3 : 2)
             && (c.BadEnchantment || (p.Floor > 60 && c.Gloom)))
