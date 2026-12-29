@@ -383,10 +383,21 @@ public class IncensePolicyTests
     [Fact]
     public void ThreeHeldLeavesOneToTheFloorButNeverTheOnlyBarkbalm()
     {
-        Assert.Equal(1, Slot([Bark, Maze, Maze], On(25)));
-        Assert.Equal(0, Slot([Bark, Bark, Bark], On(25)));
-        Assert.Null(Slot([Bark, Maze, 0], On(25)));
-        Assert.Null(Slot([Bark, Maze, Maze], On(25, open: true)));
+        var practice = On(25) with { Title = false };
+        Assert.Equal(1, Slot([Bark, Maze, Maze], practice));
+        Assert.Equal(0, Slot([Bark, Bark, Bark], practice));
+        Assert.Null(Slot([Bark, Maze, 0], practice));
+        Assert.Null(Slot([Bark, Maze, Maze], practice with { PassageOpen = true }));
+    }
+
+    [Fact]
+    public void AClimbKeepsAllThreeUntilACofferHoldsAnother()
+    {
+        Assert.Null(Slot([Bark, Maze, Poison], On(25)));
+        var full = On(25) with { RoomWanted = true };
+        Assert.Equal(1, Slot([Poison, Maze, Bark], full));
+        Assert.Equal(2, Slot([Bark, Bark, Poison], full));
+        Assert.Null(Slot([Bark, Bark, Bark], full));
     }
 
     [Fact]

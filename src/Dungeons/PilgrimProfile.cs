@@ -113,6 +113,7 @@ public sealed class PilgrimProfile : IDungeonProfile
     /// <summary>The Traverse Gnoll's Maul (81-83) kills from full HP: the interrupt must not be gone on a Void Blizzard.</summary>
     public bool KeepInterrupt => true;
     public bool SilverHoldsStones => true;
+    public bool StoneIsSpare(byte stone) => stone is IncensePolicy.Mazeroot or IncensePolicy.Poisonfruit;
     // Enlil: coffers raise the aetherpool up to 70, and from 71 no more. Past 60 only for the incense.
     public (int From, int To) SilverHunt => (31, 60);
 

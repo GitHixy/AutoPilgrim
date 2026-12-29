@@ -63,8 +63,14 @@ public static class IncensePolicy
 
         // Mazeroot opens the way at once: the floors with a bad enchantment are the ones to skip.
         if (m.Floor >= 61 && m.BadEnchantment && !m.InCombat && Slot(Mazeroot) >= 0) return (Slot(Mazeroot), "a bad enchantment: the way opened at once");
-        // With three held the silver coffers are left closed.
-        if (held == stones.Length) return (last, "three held: room for the silver coffers");
+        // A coffer with a fourth in it: that one takes its place. Until then all three stay for the deep floors, reached with an
+        // empty bag one time in three when each full bag cost one. Poisonfruit is the one that saves a fight.
+        if (m.Title && m.RoomWanted)
+        {
+            var spare = Slot(Mazeroot) >= 0 ? Slot(Mazeroot) : Slot(Poisonfruit);
+            return spare >= 0 ? (spare, "three held and one more in the coffer: a free floor") : null;
+        }
+        if (!m.Title && held == stones.Length) return (last, "three held: room for the silver coffers");
         if (wipe < 0) return null;
         if (m.Title && m.Floor >= 95) return (wipe, "95-98: the floors that end runs");
         if (m.Title && m.Floor >= 91 && held >= 2) return (wipe, "91-94: a spare one for the floor");
