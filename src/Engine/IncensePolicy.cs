@@ -5,13 +5,16 @@ namespace AutoPalace.Engine;
 
 /// <summary>
 /// When to burn an incense. Barkbalm is the bosses' (double HP and a fairy that hits as hard as we do) and on a title climb
-/// the last one is kept for floor 99 from the boss of 70 on; Poisonfruit kills a whole floor while nothing can hurt us; Mazeroot opens the way, lifts the
+/// the last one is kept for floor 99 from floor 61 on, whatever happens; Poisonfruit kills a whole floor while nothing can hurt us; Mazeroot opens the way, lifts the
 /// enchantments and turns what's on us into shrubs (Maygi, Enlil). Only one fairy at a time, and it stays for the floor.
 /// </summary>
 public static class IncensePolicy
 {
     // The game's slot kinds, in the order of its sheet.
     public const byte Poisonfruit = 1, Mazeroot = 2, Barkbalm = 3;
+
+    /// <summary>From here on a title climb's last Barkbalm is floor 99's: no boss, clock or lost fight takes it.</summary>
+    private const int KeptFrom = 61;
 
     /// <summary>The slot to use now and why; null for none.</summary>
     /// <param name="stones">Which incense each slot holds, 0 for none.</param>
@@ -21,6 +24,7 @@ public static class IncensePolicy
         var held = stones.Count(s => s != 0);
         if (held == 0) return null;
         var barks = stones.Count(s => s == Barkbalm);
+        var keep = m.Title && m.Floor >= KeptFrom && barks == 1;
 
         if (m.Boss)
         {
@@ -29,9 +33,9 @@ public static class IncensePolicy
             if (m.Floor == 99)
                 return barks > 0 ? (Slot(Barkbalm), "the last boss") : Slot(Mazeroot) >= 0 ? (Slot(Mazeroot), "the last boss, and no Barkbalm") : null;
             // The boss of 10 is the exception up to 20: its adds have to die in twenty seconds, and the fairy sees to that.
-            // The others there die fast enough. 70 and 80 without it take three or four minutes more and nobody has died there:
-            // on a climb one has to be left for 99, unless the set's clock needs those minutes. On 90 always.
-            var spare = barks >= 2 || m.Floor < (m.Title && !m.SetLate ? 70 : 90);
+            // The others there die fast enough. 70 and 80 without it take three or four minutes more and nobody has died there,
+            // and even the slowest sets had those minutes.
+            var spare = barks >= 2 || (!keep && m.Floor < 90);
             return barks > 0 && spare && (m.Floor > 20 || m.Floor == 10 || held == stones.Length || m.SetLate) ? (Slot(Barkbalm), "the boss ahead") : null;
         }
 
@@ -42,8 +46,8 @@ public static class IncensePolicy
         // About to lose a fight nothing else has dealt with.
         if (!m.Handled && ((m.Dying && !m.RaisingArmed) || (m.InCombat && m.Floor >= 71 && m.Aggro >= 2 && m.HpRatio < m.EmergencyHp)))
         {
-            var rescue = wipe >= 0 ? wipe : Slot(Barkbalm);
-            return (rescue, $"HP {m.HpRatio:P0} with {m.Aggro} on us");
+            var rescue = wipe >= 0 ? wipe : keep ? -1 : Slot(Barkbalm);
+            if (rescue >= 0) return (rescue, $"HP {m.HpRatio:P0} with {m.Aggro} on us");
         }
         if (last < 0 || m.PassageOpen || m.MonstersNear == 0) return null;
 

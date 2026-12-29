@@ -43,7 +43,7 @@ Pilgrim's Traverse needs the quests that start with *Pilgrimage of Light* in the
 - **Raising**: a spare one kept armed, the last one from floor 61, any of them when a fight is being lost. They stop dropping after 79.
 - **Sight** and **Safety** from floor 31, every floor from 61.
 - **Serenity** against bad enchantments and no-items floors; **Purity** against pox; **Flight** from floor 31; **Affluence**, **Fortune** and **Intuition** on ordinary floors.
-- **Incense**: *Barkbalm* for the bosses from 30; on a title run the last one is kept for floor 99 from the boss of 70 on. *Poisonfruit* and *Mazeroot* for a fight being lost, floors 95-98, and an ordinary floor when all three slots are full.
+- **Incense**: *Barkbalm* for the bosses from 30; on a title run the last one is kept for floor 99 from floor 61 on. *Poisonfruit* and *Mazeroot* for a fight being lost, floors 95-98, and an ordinary floor when all three slots are full.
 - **Votive candelabras** are lit on the way, and the mudball and the bomb they turn you into are played for you.
 
 ## Cinematic camera

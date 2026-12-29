@@ -316,7 +316,8 @@ public class IncensePolicyTests
     [InlineData(70, 1, false, null)]   // the last one is for 99
     [InlineData(80, 1, false, null)]
     [InlineData(80, 2, false, 0)]
-    [InlineData(80, 1, true, 0)]       // the set's clock needs the minutes it saves
+    [InlineData(70, 1, true, null)]    // not even with the set late
+    [InlineData(80, 1, true, null)]
     [InlineData(90, 1, false, null)]
     [InlineData(90, 1, true, null)]
     [InlineData(90, 2, false, 0)]
@@ -343,6 +344,19 @@ public class IncensePolicyTests
         Assert.Equal(0, Slot([Poison, 0, 0], On(75, combat: true, aggro: 2, hp: 0.3f)));
         Assert.Null(Slot([Poison, 0, 0], On(75, combat: true, aggro: 2, hp: 0.3f, handled: true)));
     }
+
+    [Theory]
+    [InlineData(60, 1, true, 0)]
+    [InlineData(61, 1, true, null)]    // floor 99's
+    [InlineData(93, 1, true, null)]
+    [InlineData(93, 2, true, 0)]
+    [InlineData(93, 1, false, 0)]      // no climb, no floor 99 to keep it for
+    public void TheLastBarkbalmSavesNoFight(int floor, int held, bool title, int? slot)
+        => Assert.Equal(slot, Slot([Bark, held > 1 ? Bark : (byte)0, 0], On(floor, combat: true, aggro: 2, hp: 0.1f, raising: false) with { Title = title }));
+
+    [Fact]
+    public void AnotherIncenseStillSavesTheFight()
+        => Assert.Equal(1, Slot([Bark, Poison, 0], On(93, combat: true, aggro: 2, hp: 0.1f, raising: false)));
 
     [Theory]
     [InlineData(96, 1, true)]
