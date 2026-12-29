@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.69", "Tanks in deadly attacks", [
+            new(NoteKind.Fixed, "Tanks, from floor 51 on: when BossMod stops just inside an attack on the ground, the character walks out of it by itself in a fight too, as it already did on the other jobs. These attacks can kill a tank at full HP."),
+            new(NoteKind.Improved, "In a votive candelabra's form, the character goes somewhere else the second time it runs into the same wall, not the third, so less of the transformation is lost. Reported by a player."),
+        ]),
         new("0.1.68", "The boss of floor 10, and incenses kept", [
             new(NoteKind.Fixed, "Ornamental Leafman (floor 10), the boss that ends the most runs: the shrublets come a little faster than a tank's burst comes back. From the fourth or fifth wave the burst came too late to kill them, and using it anyway spoiled the next waves too. Now a burst that would come too late is kept whole for the next wave."),
             new(NoteKind.Improved, "Ornamental Leafman without a Barkbalm: a Mazeroot is used before the pull if you have one, and a Poisonfruit when shrublets are about to enrage or the fight is being lost."),
