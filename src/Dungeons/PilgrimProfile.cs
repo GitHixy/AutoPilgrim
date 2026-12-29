@@ -111,8 +111,14 @@ public sealed class PilgrimProfile : IDungeonProfile
     /// <summary>The Traverse Gnoll's Maul (81-83) kills from full HP: the interrupt must not be gone on a Void Blizzard.</summary>
     public bool KeepInterrupt => true;
     public bool SilverHoldsStones => true;
-    // Enlil: coffers raise the aetherpool up to 70, and from 71 no more. Past 60 a second monster is too much for a detour.
+    // Enlil: coffers raise the aetherpool up to 70, and from 71 no more. Past 60 only for the incense.
     public (int From, int To) SilverHunt => (31, 60);
+
+    /// <summary>
+    /// Silver for the incense in it, while there's room: the first Warrior on 99 had none left. The deep floors too, where 71-90
+    /// gave one in 8 floors and 1-70 one in 4: only those with nobody asleep around them nor on the way, and HP nearly full.
+    /// </summary>
+    public (int From, int To) StoneHunt => (1, 98);
     public uint VotiveObject => 2014759;
     // DeepDungeon4GimmickEffect's rows. Only the last three are bad, and only from 31 (Maygi, Enlil).
     public IReadOnlyDictionary<int, VotiveEffect> VotiveEffects { get; } = new Dictionary<int, VotiveEffect>

@@ -259,6 +259,20 @@ public class PilgrimPolicyTests
     }
 }
 
+public class IncenseHuntTests
+{
+    [Theory]
+    [InlineData(5, true, 1, true)]
+    [InlineData(88, true, 1, true)]
+    [InlineData(88, true, 0, false)]    // three held
+    [InlineData(88, false, 1, false)]
+    public void SilverToTheEndWhileThereIsRoom(int floor, bool climbing, int free, bool hunting)
+    {
+        var p = new AutoPalace.Dungeons.PilgrimProfile();
+        Assert.Equal(hunting, SilverRule.Hunting(floor, p.SilverHunt, p.StoneHunt, climbing, free));
+    }
+}
+
 public class GuardedVotiveTests
 {
     [Theory]
