@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.66", "Corners, Pox and Stone Eaters", [
+            new(NoteKind.Fixed, "In a fight, a monster close enough to hit but out of sight behind a corner is walked around to. The character could stand there taking hits without fighting back."),
+            new(NoteKind.Fixed, "With Accursed Pox, HP doesn't come back by resting: the character no longer stops to wait for it, and uses potions instead."),
+            new(NoteKind.Fixed, "Ring-shaped attacks aimed at us, such as the Traverse Stone Eater's Peripheral Lasers (floors 77-79): the character goes to the safe middle at its real size, or out of the ring when that is closer."),
+            new(NoteKind.Improved, "Getting out of a cone takes the shortest way out, not always the monster's back, and never through the cone."),
+            new(NoteKind.Fixed, "BossMod could stop working while the next floor was loading, and the run stood still until it was reloaded."),
+        ]),
         new("0.1.65", "Succubus, Gusion and Humbaba", [
             new(NoteKind.Fixed, "Invoked Succubus (floors 84-86): the character stops 2 seconds before Passions' Heat lands instead of 0.8. A skill used in the last second still set off its debuff, which kills from full HP. It was the most common death on these floors. Reported by a player."),
             new(NoteKind.Fixed, "Invoked Gusion (floors 96-98): after Right Smite or Left Smite, the character crosses to the side already hit before the other half of the room is hit too."),
