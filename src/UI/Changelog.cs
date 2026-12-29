@@ -8,6 +8,17 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.62", "Hoards and coffers", [
+            new(NoteKind.Fixed, "Monsters that blow up once dead (Orthos Ice Sprite, Huldu and Dreamer in the Traverse): out of reach it could walk back in towards the next monster before the explosion. It now stands still until it is over."),
+            new(NoteKind.Fixed, "On its way to the Accursed Hoard it walked past sleeping monsters and only fought once attacked. They are now pulled out from range first, one at a time."),
+            new(NoteKind.Fixed, "A revealed Accursed Hoard that went out of sight for a moment, during a fight or around a corner, was taken for dug up and left there. It is now gone back to."),
+            new(NoteKind.Added, "Poisonfruit kills the whole floor and opens the exit at once: it now looks for coffers in the rooms left before leaving, with ten minutes to spare in the set."),
+            new(NoteKind.Fixed, "Forgiven Doubts (61-64) are invisible until you are close, and were ignored until they leapt at you. Walks, pulls and dodges now keep away from them."),
+            new(NoteKind.Fixed, "Maul (Traverse Gnoll, 81-83) kills through walls: it no longer hides from it. The interrupt and the stun are kept for it whatever else is cast, and without them it runs out of its reach."),
+            new(NoteKind.Fixed, "81-90 counted as late from the first seconds of the set, so monsters asleep in pairs were not pulled apart and coffers were left."),
+            new(NoteKind.Improved, "Tanks too open the gold coffers with no monster next to them before the next pack, up to 30 yalms away."),
+            new(NoteKind.Fixed, "With the set running late, a gold coffer right next to us was chosen and then dropped a moment later, and not tried again. It is now opened, before the next fight."),
+        ]),
         new("0.1.61", "A clear shot", [
             new(NoteKind.Fixed, "Pulls from range with a corner or something small in the way: it stood there trying to shoot, sometimes twice from the same spot. The game is now asked whether the monster is in sight before stopping, and a refused shot is tried again from closer."),
             new(NoteKind.Fixed, "Two pulled instead of one: a patrol that walked in just as the first shot went at another monster became the new target, and both came. The one already being shot at is now kept."),

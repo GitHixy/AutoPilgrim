@@ -44,6 +44,8 @@ public sealed class PilgrimProfile : IDungeonProfile
     // Traverse Rider (81-85): Valfodr throws us into whatever the others are casting.
     // Invoked Succubus and Humbaba (84-89): one makes us stand still, the other's Bellows kills whoever does in front of it.
     public uint[] FoughtAlone { get; } = [14193, 14206, 14207, 14208];
+    /// <summary>Forgiven Doubt (61-64), Concealed until it leaps at us.</summary>
+    public uint[] HiddenUntilNear { get; } = [14187];
     public (uint Monster, uint Cast) KnockbackStreak => (14206, 43319);
 
     // The Ornamental Leafman's shrublets: half a second after its Leafmash, each hits every 1.8 s for up to a quarter of
