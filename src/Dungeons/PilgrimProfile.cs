@@ -167,6 +167,7 @@ public sealed class PilgrimProfile : IDungeonProfile
 
     public string StoneWord => "incense";
     public bool StoneClears(byte stone) => stone == IncensePolicy.Poisonfruit;
+    public bool StoneShowsTraps(byte stone) => stone == IncensePolicy.Mazeroot;
     public (string Name, string What) Stone(byte stone) => stone switch
     {
         IncensePolicy.Poisonfruit => ("Poisonfruit", "kills every monster on the floor, and nothing can hurt us meanwhile"),
