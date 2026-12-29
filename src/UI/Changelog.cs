@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.67", "The last boss, floor 99", [
+            new(NoteKind.Fixed, "Bounds of Sin (floor 99): the character runs out over the place of the last pillar, the only safe way. On the side away from the bosses it ran between two others, and one of them throws you out of the arena, dead at any HP. It ended a Paladin's climb."),
+            new(NoteKind.Fixed, "Drain Aether (floor 99): the character changes puddle for each of the two. It kept the same touch, so one of them always hit and healed a boss."),
+            new(NoteKind.Fixed, "Spinelash (floor 99): the character stays on the gold line until the strike. It left a second early, and now and then a window broke and a Vodoriga came out."),
+        ]),
         new("0.1.66", "Corners, Pox and Stone Eaters", [
             new(NoteKind.Fixed, "In a fight, a monster close enough to hit but out of sight behind a corner is walked around to. The character could stand there taking hits without fighting back."),
             new(NoteKind.Fixed, "With Accursed Pox, HP doesn't come back by resting: the character no longer stops to wait for it, and uses potions instead."),

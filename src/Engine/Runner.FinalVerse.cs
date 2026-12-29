@@ -10,9 +10,10 @@ namespace AutoPalace.Engine;
 /// <summary>Eminent Grief and Devoured Eater on 99. VBM dodges their Spinelash but doesn't mind what it breaks.</summary>
 public sealed unsafe partial class Runner
 {
-    // Recorded: the boss's cast, the marker 2 s later, and the line set where we stand 6.4 s after the cast began.
+    // Recorded: the boss's cast, the marker 2 s later, and the strike's own cast 9.0 to 9.2 s after the first. Let go of a second
+    // before that, VBM walked off the line and a window broke, twice in nine.
     private const uint SpinelashMark = 44085, SpinelashStrike = 44086;
-    private const double SpinelashWithin = 8;
+    private const double SpinelashWithin = 11;
 
     private DateTime spinelashAt = DateTime.MinValue;
     private bool spinelashHeld;
@@ -35,7 +36,7 @@ public sealed unsafe partial class Runner
         if (!spinelashHeld)
         {
             spinelashHeld = true;
-            Vbm.Set("AIConfig", "ForbidMovement", "true");
+            HoldVbm();
             Note($"Floor {floor}: Spinelash, onto the gold line so it breaks no window ({MathF.Abs(at.X - line):F0} y).");
         }
         if (MathF.Abs(at.X - line) < 0.4f)
@@ -94,7 +95,7 @@ public sealed unsafe partial class Runner
         if (!blazeHeld)
         {
             blazeHeld = true;
-            Vbm.Set("AIConfig", "ForbidMovement", "true");
+            HoldVbm();
             Navmesh.Stop();
         }
         if (GameActions.FlatDistance(player.Position, goal) < 0.4f)
@@ -108,8 +109,7 @@ public sealed unsafe partial class Runner
     {
         if (!blazeHeld) return;
         blazeHeld = false;
-        Navmesh.Stop();
-        if (!Halted && !dodgeHeld && !spinelashHeld) Vbm.Set("AIConfig", "ForbidMovement", "false");
+        LetVbmGo();
     }
 
     private const uint EminentGrief = 0x48EA, DevouredEater = 0x48EB, LightVengeance = 4560, DarkVengeance = 4559, Chains = 4562;
@@ -128,7 +128,7 @@ public sealed unsafe partial class Runner
         if (all.Any(n => n.IsCasting && n.CastActionId is not (44096 or 44802 or 44813 or 44820) && GameActions.IsEnemy(n))) busyAt = now;
         if (all.Any(n => n.IsCasting && n.CastActionId == BoundsOfSin)) boundsAt = now;
         var player = GameActions.Player;
-        if (player == null || GameActions.IsDead || Halted || dodgeHeld || spinelashHeld || blazeHeld || now - busyAt < TimeSpan.FromSeconds(1) || now - boundsAt < TimeSpan.FromSeconds(BoundsLast)
+        if (player == null || GameActions.IsDead || Halted || dodgeHeld || spinelashHeld || blazeHeld || pillarsHeld || drainHeld || now - busyAt < TimeSpan.FromSeconds(1) || now - boundsAt < TimeSpan.FromSeconds(BoundsLast)
             || now - spinelashAt < TimeSpan.FromSeconds(SpinelashWithin) || now < puddleNext || GameActions.HasStatus(Chains)
             || all.FirstOrDefault(n => n.BaseId == EminentGrief) is not { MaxHp: > 0 } grief || all.FirstOrDefault(n => n.BaseId == DevouredEater) is not { MaxHp: > 0 } eater
             || VengeanceRule.Change(GameActions.HasStatus(LightVengeance) ? Vengeance.Light : GameActions.HasStatus(DarkVengeance) ? Vengeance.Dark : Vengeance.None,
@@ -141,7 +141,7 @@ public sealed unsafe partial class Runner
         {
             puddleHeld = true;
             puddleSince = now;
-            Vbm.Set("AIConfig", "ForbidMovement", "true");
+            HoldVbm();
             Navmesh.Stop();
             Note($"Floor {floor}: Eminent Grief at {100f * grief.CurrentHp / grief.MaxHp:F0}%, Devoured Eater at {100f * eater.CurrentHp / eater.MaxHp:F0}%: to a {(wanted == Vengeance.Light ? "light" : "dark")} puddle, for the other one.");
         }
@@ -200,15 +200,139 @@ public sealed unsafe partial class Runner
     {
         if (!puddleHeld) return;
         puddleHeld = false;
+        LetVbmGo();
+    }
+
+    private const uint SinPillar = 44083;
+
+    // From the first pillar's cast: the last one lands after 5, the blast 6.
+    private const double PillarsLast = 6.7;
+
+    private DateTime pillarsAt = DateTime.MinValue;
+    private Vector3? pillarsExit;
+    private bool pillarsHeld;
+
+    /// <summary>Out over the last pillar's place. VBM leans towards the bosses, and when that place is on the other side it ran between two others.</summary>
+    private void OutOfThePillars(DateTime now)
+    {
+        var player = GameActions.Player;
+        if (now - pillarsAt > TimeSpan.FromSeconds(PillarsLast)) pillarsExit = null;
+        if (player == null || GameActions.IsDead || Halted || dodgeHeld)
+        {
+            EndPillars();
+            return;
+        }
+        if (pillarsExit == null && now - pillarsAt > TimeSpan.FromSeconds(PillarsLast + 3))
+        {
+            var first = Plugin.ObjectTable.OfType<IBattleNpc>().Where(n => n.IsCasting && n.CastActionId == SinPillar)
+                .OrderByDescending(n => n.CurrentCastTime).Take(2).ToList();
+            if (first.Count == 2)
+            {
+                pillarsAt = now;
+                pillarsExit = BoundsOfSinRule.Exit(FromCentre(first[0]), FromCentre(first[1])) is { } o ? player.Position with { X = o.X - 600f, Z = o.Z - 300f } : null;
+                Plugin.Log.Debug("Floor {Floor}: first pillars at {First} and {Second}", floor, first[0].Position, first[1].Position);
+                if (pillarsExit != null) Note($"Floor {floor}: Bounds of Sin, out over the last pillar's place.");
+            }
+        }
+        if (pillarsExit is not { } goal)
+        {
+            EndPillars();
+            return;
+        }
+        if (!pillarsHeld)
+        {
+            pillarsHeld = true;
+            HoldVbm();
+        }
+        ownBossMoveUntil = now.AddSeconds(1);
+        // Straight: any way round leads into another pillar.
+        if (GameActions.FlatDistance(player.Position, goal) < 0.4f)
+        {
+            if (Navmesh.Busy) Navmesh.Stop();
+        }
+        else if (!Navmesh.Busy && !GameActions.HasStatus(Bound)) Navmesh.Follow([goal]);
+
+        static (float X, float Z) FromCentre(IBattleNpc n) => (n.Position.X + 600f, n.Position.Z + 300f);
+    }
+
+    private const uint Bound = 4510;
+
+    private void EndPillars()
+    {
+        if (!pillarsHeld) return;
+        pillarsHeld = false;
+        LetVbmGo();
+    }
+
+    private const uint DrainLightFast = 44088, DrainLightSlow = 44089, DrainDarkFast = 44091, DrainDarkSlow = 44093;
+
+    private DateTime drainLightAt = DateTime.MinValue, drainDarkAt = DateTime.MinValue;
+    private bool drainHeld;
+
+    /// <summary>In the right puddle for each of the two Drain Aethers. VBM knows which one, and stayed as it was all eight times.</summary>
+    private void TouchForTheDrain(DateTime now)
+    {
+        foreach (var n in Plugin.ObjectTable.OfType<IBattleNpc>().Where(n => n.IsCasting))
+        {
+            if (n.CastActionId is DrainLightFast or DrainLightSlow) drainLightAt = now.AddSeconds(CastLeft(n));
+            else if (n.CastActionId is DrainDarkFast or DrainDarkSlow) drainDarkAt = now.AddSeconds(CastLeft(n));
+        }
+        var wanted = DrainAetherRule.Touch(Left(drainLightAt), Left(drainDarkAt));
+        var player = GameActions.Player;
+        if (wanted == Vengeance.None || player == null || GameActions.IsDead || Halted || dodgeHeld || spinelashHeld || blazeHeld || pillarsHeld || GameActions.HasStatus(Chains)
+            || Plugin.ObjectTable.OfType<IBattleNpc>().Any(n => n.BaseId == Vodoriga && n.IsCasting && AreaOf(n) is { } zone && !zone.Safe(player.Position)))
+        {
+            EndDrain();
+            return;
+        }
+        if (!drainHeld)
+        {
+            drainHeld = true;
+            HoldVbm();
+            Navmesh.Stop();
+        }
+        // Touched already: still, so that no other puddle changes it on the way.
+        if (GameActions.HasStatus(wanted == Vengeance.Light ? LightVengeance : DarkVengeance) && !GameActions.HasStatus(wanted == Vengeance.Light ? DarkVengeance : LightVengeance))
+        {
+            if (Navmesh.Busy) Navmesh.Stop();
+            return;
+        }
+        var (x, z) = VengeanceRule.Puddle(wanted, player.Position.X + 600f, player.Position.Z + 300f);
+        var goal = player.Position with { X = x - 600f, Z = z - 300f };
+        if (GameActions.FlatDistance(player.Position, goal) <= 0.4f || Navmesh.Busy) return;
+        Note($"Floor {floor}: Drain Aether, to a {(wanted == Vengeance.Light ? "light" : "dark")} puddle for it.");
+        BossMoveTo(goal);
+
+        double? Left(DateTime at) => (at - now).TotalSeconds is > -5 and var s ? s : null;
+    }
+
+    private void EndDrain()
+    {
+        if (!drainHeld) return;
+        drainHeld = false;
+        LetVbmGo();
+    }
+
+    /// <summary>VBM's AI and its rotation's own walking: the second goes on under the first's "disable movement".</summary>
+    private void HoldVbm()
+    {
+        Vbm.Set("AIConfig", "ForbidMovement", "true");
+        Vbm.HoldStill(Config.VbmPreset);
+    }
+
+    /// <summary>Walking is VBM's again, unless something else still holds it.</summary>
+    private void LetVbmGo()
+    {
         Navmesh.Stop();
-        if (!Halted && !dodgeHeld && !spinelashHeld && !blazeHeld) Vbm.Set("AIConfig", "ForbidMovement", "false");
+        if (DungeonMovementHold() != null) return;
+        if (!coverHeld && !dodgeHeld) Vbm.LetWalk();
+        if (!Halted && !dodgeHeld) Vbm.Set("AIConfig", "ForbidMovement", "false");
     }
 
     private void EndSpinelash()
     {
         if (!spinelashHeld) return;
         spinelashHeld = false;
-        Navmesh.Stop();
-        if (!Halted && !dodgeHeld) Vbm.Set("AIConfig", "ForbidMovement", "false");
+        LetVbmGo();
     }
 }

@@ -453,6 +453,32 @@ public class IncensePolicyTests
     public void Both_halves_go_down_together(Vengeance now, float grief, float eater, bool griefDown, bool eaterDown, Vengeance? change)
         => Assert.Equal(change, VengeanceRule.Change(now, grief, eater, griefDown, eaterDown));
 
+    // Where the first two landed, and the place of the twelfth. The third is the one that ended a Paladin's climb.
+    [Theory]
+    [InlineData(-6.1f, -3.5f, -3.5f, -6.1f, -7f, 0f)]
+    [InlineData(3.5f, -6.1f, 6.1f, -3.5f, 0f, -7f)]
+    [InlineData(-3.5f, 6.1f, -6.1f, 3.5f, 0f, 7f)]
+    [InlineData(-3.5f, -6.1f, -6.1f, -3.5f, 0f, -7f)]
+    public void Out_of_Bounds_of_Sin_over_the_last_pillars_place(float x1, float z1, float x2, float z2, float lastX, float lastZ)
+    {
+        var (x, z) = BoundsOfSinRule.Exit((x1, z1), (x2, z2))!.Value;
+        Assert.Equal(lastX / 7 * 10.3f, x, 0.1f);
+        Assert.Equal(lastZ / 7 * 10.3f, z, 0.1f);
+    }
+
+    [Fact]
+    public void Two_pillars_that_arent_neighbours_say_nothing() => Assert.Null(BoundsOfSinRule.Exit((-6.1f, -3.5f), (6.1f, 3.5f)));
+
+    [Theory]
+    [InlineData(6.7, 11.7, Vengeance.Light)]
+    [InlineData(-0.2, 4.8, Vengeance.Light)]  // cast, not landed yet
+    [InlineData(-0.6, 4.4, Vengeance.Dark)]
+    [InlineData(11.7, 6.7, Vengeance.Dark)]
+    [InlineData(4.4, -0.6, Vengeance.Light)]
+    [InlineData(null, null, Vengeance.None)]
+    [InlineData(-0.6, -5.0, Vengeance.None)]
+    public void Each_Drain_Aether_with_its_own_touch(double? light, double? dark, Vengeance touch) => Assert.Equal(touch, DrainAetherRule.Touch(light, dark));
+
     [Fact]
     public void The_nearest_puddle_of_the_right_kind()
     {

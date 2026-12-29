@@ -7,7 +7,7 @@ namespace AutoPalace.Engine;
 /// <summary>Pilgrim's Traverse's part of the runner (the contract is the core's Runner.Contract).</summary>
 public sealed unsafe partial class Runner
 {
-    // The ten bosses are VBM's (it has a module for each), but for the last seconds in Ogbunabali's quicksand and the last one: two of its attacks, and its two halves going down together.
+    // The ten bosses are VBM's (it has a module for each), but for the last seconds in Ogbunabali's quicksand and the last one: four of its attacks, and its two halves going down together.
     private partial void FightBoss(DateTime now)
     {
         if (floor == 50) OutOfQuicksand();
@@ -15,6 +15,8 @@ public sealed unsafe partial class Runner
         {
             AimSpinelash(now);
             OutOfTheBlaze(now);
+            OutOfThePillars(now);
+            TouchForTheDrain(now);
             KeepThemEven(now);
             VodorigaFirst();
         }
@@ -26,6 +28,8 @@ public sealed unsafe partial class Runner
         EndSpinelash();
         EndBlaze();
         EndPuddle();
+        EndPillars();
+        EndDrain();
         EndVodoriga();
         crystals.Clear();
     }
@@ -50,7 +54,7 @@ public sealed unsafe partial class Runner
     private partial bool NeverWakeHandled => false;
 
     private partial string? DungeonMovementHold() => sandHeld ? "out of the quicksand" : spinelashHeld ? "Spinelash"
-        : blazeHeld ? "Abyssal Blaze" : puddleHeld ? "the other puddle" : null;
+        : blazeHeld ? "Abyssal Blaze" : pillarsHeld ? "Bounds of Sin" : drainHeld ? "Drain Aether" : puddleHeld ? "the other puddle" : null;
 
     private partial bool DungeonHoldsFocus() => vodorigaHeld;
 
