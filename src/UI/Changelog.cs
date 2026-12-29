@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.64", "Groups on the way out", [
+            new(NoteKind.Fixed, "Two or more monsters asleep halfway to the open exit are now pulled out from range one by one, like those right next to it. The character could walk past them and wake both. For damage dealers and healers, and tanks where they fight one at a time. Reported by a player."),
+        ]),
         new("0.1.63", "Safer on the way down", [
             new(NoteKind.Fixed, "Hail of Heels (floors 73-76) hits the same spot four times: getting out of another attack, it now goes round that spot instead of through it."),
             new(NoteKind.Fixed, "Under Temporary Misdirection it now dodges again instead of pulling the monster away: a knock-out on floor 59 came from that."),
