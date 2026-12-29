@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.60", "More candelabras", [
+            new(NoteKind.Improved, "Votive candelabras with one or two monsters asleep next to them are no longer left dark once the Pylon is open: they are pulled away one by one first, by tanks too. About one candelabra in seven was left that way. From floor 71 only for a single monster, with HP nearly full."),
+            new(NoteKind.Fixed, "A gold coffer with a single monster asleep next to it, once the exit is open: when that monster could not be pulled, the same pull was tried again and again. It is now left after the first try."),
+        ]),
         new("0.1.59", "The last boss", [
             new(NoteKind.Fixed, "Eminent Grief (floor 99): Abyssal Blaze killed the first Warrior who got there, in the corner where two trails of explosions ended. It now goes straight to the spot no trail reaches, worked out from where the crystals are each time."),
             new(NoteKind.Added, "Eminent Grief and Devoured Eater (floor 99) now go down together: with 10% of HP between them, it changes puddle between their attacks to hit the other one. Too far apart, both hit harder and heal."),

@@ -259,6 +259,21 @@ public class PilgrimPolicyTests
     }
 }
 
+public class GuardedVotiveTests
+{
+    [Theory]
+    [InlineData(1, 20, 0.7f, true)]
+    [InlineData(2, 70, 0.7f, true)]
+    [InlineData(3, 20, 1f, false)]
+    [InlineData(0, 20, 1f, false)]
+    [InlineData(1, 20, 0.6f, false)]
+    [InlineData(1, 71, 0.95f, true)]
+    [InlineData(2, 71, 1f, false)]
+    [InlineData(1, 71, 0.8f, false)]
+    public void OneOrTwoAsleepAreWorthTheFight(int guards, int floor, float hp, bool worth)
+        => Assert.Equal(worth, VotiveRule.GuardsWorth(guards, floor, hp));
+}
+
 public class IncensePolicyTests
 {
     private const byte Poison = IncensePolicy.Poisonfruit, Maze = IncensePolicy.Mazeroot, Bark = IncensePolicy.Barkbalm;
