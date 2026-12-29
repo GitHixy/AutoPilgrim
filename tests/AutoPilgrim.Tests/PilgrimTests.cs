@@ -396,6 +396,7 @@ public class IncensePolicyTests
         Assert.Null(Slot([Bark, Maze, Poison], On(25)));
         var full = On(25) with { RoomWanted = true };
         Assert.Equal(1, Slot([Poison, Maze, Bark], full));
+        Assert.Equal(1, Slot([Poison, Maze, Bark], full with { MonstersNear = 0 }));
         Assert.Equal(2, Slot([Bark, Bark, Poison], full));
         Assert.Null(Slot([Bark, Bark, Bark], full));
     }

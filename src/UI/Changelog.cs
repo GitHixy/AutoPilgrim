@@ -8,6 +8,18 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.68", "The boss of floor 10, and incenses kept", [
+            new(NoteKind.Fixed, "Ornamental Leafman (floor 10), the boss that ends the most runs: the shrublets come a little faster than a tank's burst comes back. From the fourth or fifth wave the burst came too late to kill them, and using it anyway spoiled the next waves too. Now a burst that would come too late is kept whole for the next wave."),
+            new(NoteKind.Improved, "Ornamental Leafman without a Barkbalm: a Mazeroot is used before the pull if you have one, and a Poisonfruit when shrublets are about to enrage or the fight is being lost."),
+            new(NoteKind.Changed, "Title runs keep all three incenses. One used to be burnt just to make room for the next. Now one is used only when a silver coffer holds another: a Mazeroot first, then a Poisonfruit, never a Barkbalm."),
+            new(NoteKind.Changed, "Title runs: from floor 61 the last Barkbalm is kept for floor 99, whatever happens."),
+            new(NoteKind.Improved, "Passions' Heat (Invoked Succubus, floors 84-86): the character goes behind a wall when there is one close enough, where the attack can't reach. Otherwise it stands still, as before."),
+            new(NoteKind.Fixed, "A Mazeroot shows the floor's traps, and the plugin now knows: only those are avoided, and no Sight is spent on that floor."),
+            new(NoteKind.Improved, "After a Poisonfruit has killed the whole floor, the character may pass a few spots where a trap could be to reach the coffers left, with 80% HP or more. A single one used to be enough to leave them."),
+            new(NoteKind.Fixed, "A coffer next to the way out could be left behind without a way to it being looked for, when another coffer had just been given up. Reported by a player."),
+            new(NoteKind.Added, "The overlay shows how long the title run has taken so far, next to the floor. Only the time inside counts, not the breaks between sessions."),
+            new(NoteKind.Improved, "Viper, Reaper and Samurai use their ranged attack while they wait for a monster to come, or keep away from one on purpose. They used to stand there doing nothing."),
+        ]),
         new("0.1.67", "The last boss, floor 99", [
             new(NoteKind.Fixed, "Bounds of Sin (floor 99): the character runs out over the place of the last pillar, the only safe way. On the side away from the bosses it ran between two others, and one of them throws you out of the arena, dead at any HP. It ended a Paladin's climb."),
             new(NoteKind.Fixed, "Drain Aether (floor 99): the character changes puddle for each of the two. It kept the same touch, so one of them always hit and healed a boss."),
