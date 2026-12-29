@@ -4,8 +4,8 @@ using System.Linq;
 namespace AutoPalace.Engine;
 
 /// <summary>
-/// When to burn an incense. Barkbalm is the bosses' (double HP and a fairy that hits as hard as we do) and one is always
-/// kept for floor 99; Poisonfruit kills a whole floor while nothing can hurt us; Mazeroot opens the way, lifts the
+/// When to burn an incense. Barkbalm is the bosses' (double HP and a fairy that hits as hard as we do) and on a title climb
+/// the last one is kept for floor 99 from the boss of 70 on; Poisonfruit kills a whole floor while nothing can hurt us; Mazeroot opens the way, lifts the
 /// enchantments and turns what's on us into shrubs (Maygi, Enlil). Only one fairy at a time, and it stays for the floor.
 /// </summary>
 public static class IncensePolicy
@@ -29,8 +29,9 @@ public static class IncensePolicy
             if (m.Floor == 99)
                 return barks > 0 ? (Slot(Barkbalm), "the last boss") : Slot(Mazeroot) >= 0 ? (Slot(Mazeroot), "the last boss, and no Barkbalm") : null;
             // The boss of 10 is the exception up to 20: its adds have to die in twenty seconds, and the fairy sees to that.
-            // The others there die fast enough; on 90 one has to be left for 99.
-            var spare = barks >= 2 || m.Floor < 90;
+            // The others there die fast enough. 70 and 80 without it take three or four minutes more and nobody has died there:
+            // on a climb one has to be left for 99, unless the set's clock needs those minutes. On 90 always.
+            var spare = barks >= 2 || m.Floor < (m.Title && !m.SetLate ? 70 : 90);
             return barks > 0 && spare && (m.Floor > 20 || m.Floor == 10 || held == stones.Length || m.SetLate) ? (Slot(Barkbalm), "the boss ahead") : null;
         }
 

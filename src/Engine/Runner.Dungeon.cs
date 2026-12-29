@@ -7,17 +7,27 @@ namespace AutoPalace.Engine;
 /// <summary>Pilgrim's Traverse's part of the runner (the contract is the core's Runner.Contract).</summary>
 public sealed unsafe partial class Runner
 {
-    // The ten bosses are VBM's (it has a module for each), but for the last seconds in Ogbunabali's quicksand and where the last one's Spinelash goes.
+    // The ten bosses are VBM's (it has a module for each), but for the last seconds in Ogbunabali's quicksand and the last one: two of its attacks, and its two halves going down together.
     private partial void FightBoss(DateTime now)
     {
         if (floor == 50) OutOfQuicksand();
-        if (floor == 99) AimSpinelash(now);
+        if (floor == 99)
+        {
+            AimSpinelash(now);
+            OutOfTheBlaze(now);
+            KeepThemEven(now);
+            VodorigaFirst();
+        }
     }
 
     private partial void EndBossTactics()
     {
         EndQuicksand();
         EndSpinelash();
+        EndBlaze();
+        EndPuddle();
+        EndVodoriga();
+        crystals.Clear();
     }
 
     // The votive candelabras are VBM's too: it lights every one it passes and plays the mudball and the bomb.
@@ -39,9 +49,10 @@ public sealed unsafe partial class Runner
 
     private partial bool NeverWakeHandled => false;
 
-    private partial string? DungeonMovementHold() => sandHeld ? "out of the quicksand" : spinelashHeld ? "Spinelash" : null;
+    private partial string? DungeonMovementHold() => sandHeld ? "out of the quicksand" : spinelashHeld ? "Spinelash"
+        : blazeHeld ? "Abyssal Blaze" : puddleHeld ? "the other puddle" : null;
 
-    private partial bool DungeonHoldsFocus() => false;
+    private partial bool DungeonHoldsFocus() => vodorigaHeld;
 
     private partial void ResetDungeonFloor() { }
 }

@@ -8,6 +8,14 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.59", "The last boss", [
+            new(NoteKind.Fixed, "Eminent Grief (floor 99): Abyssal Blaze killed the first Warrior who got there, in the corner where two trails of explosions ended. It now goes straight to the spot no trail reaches, worked out from where the crystals are each time."),
+            new(NoteKind.Added, "Eminent Grief and Devoured Eater (floor 99) now go down together: with 10% of HP between them, it changes puddle between their attacks to hit the other one. Too far apart, both hit harder and heal."),
+            new(NoteKind.Added, "Vodoriga (floor 99), the adds from broken windows, are killed first."),
+            new(NoteKind.Changed, "On a title run the last Barkbalm is kept for floor 99 from the boss of 70 on, unless the set is running late. The bosses of 70 and 80 take a few minutes longer without it, and nobody has died to them."),
+            new(NoteKind.Added, "Gold coffers with one or two monsters asleep next to them are no longer left behind once the exit is open: everyone but tanks pulls them away one by one first, with 10 minutes to spare and 70% HP, up to floor 70."),
+            new(NoteKind.Fixed, "Ranged pulls: when the game refused the shot because something small was in the way, the same spot was tried again for up to 20 seconds. Now it steps closer."),
+        ]),
         new("0.1.58", "The dangerous ones first", [
             new(NoteKind.Improved, "Who dies first: with several monsters on you, the one that hits hardest for the HP it has left. How hard each one hits comes from the fight recordings players share. Two asleep together: the harder one is pulled out first."),
             new(NoteKind.Improved, "Melee, ranged and casters: a patrol walking about in the same room as sleeping monsters is pulled first, before it joins the fight halfway."),

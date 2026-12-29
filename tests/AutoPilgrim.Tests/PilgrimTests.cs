@@ -1,3 +1,5 @@
+using System.Linq;
+using System;
 using AutoPalace.Dungeons;
 using AutoPalace.Engine;
 using AutoPalace.Game;
@@ -272,7 +274,13 @@ public class IncensePolicyTests
     [InlineData(20, 1, false, null)]
     [InlineData(20, 1, true, 0)]
     [InlineData(50, 1, false, 0)]
-    [InlineData(90, 1, false, null)]   // the last one is for 99
+    [InlineData(60, 1, false, 0)]
+    [InlineData(70, 1, false, null)]   // the last one is for 99
+    [InlineData(80, 1, false, null)]
+    [InlineData(80, 2, false, 0)]
+    [InlineData(80, 1, true, 0)]       // the set's clock needs the minutes it saves
+    [InlineData(90, 1, false, null)]
+    [InlineData(90, 1, true, null)]
     [InlineData(90, 2, false, 0)]
     [InlineData(99, 1, false, 0)]
     public void BarkbalmForTheBosses(int floor, int held, bool late, int? slot)
@@ -367,4 +375,50 @@ public class IncensePolicyTests
     [InlineData(5f, 0f, false)]   // only the last one left at most
     public void Arms_length_covers_a_row_of_knockbacks(float sinceEnd, float immuneFor, bool press)
         => Assert.Equal(press, KnockbackStreakRule.Press(sinceEnd, immuneFor));
+
+    // The crystals of the first Warrior to reach floor 99, and where the trails went.
+    private static readonly (float X, float Z, double Seen)[] Crystals =
+    [
+        (-618, -288, 3.1), (-612, -294, 3.1), (-606, -300, 3.1), (-600, -306, 3.2),
+        (-588, -306, 6.0), (-594, -300, 6.0), (-582, -312, 6.0), (-600, -294, 6.1),
+    ];
+
+    [Fact]
+    public void Abyssal_Blaze_leaves_one_spot_alone()
+    {
+        var sorted = AbyssalBlazeRule.Sort(Crystals, firstAlongX: false);
+        Assert.Equal(4, sorted.Count(c => c.AlongX));
+        var (x, z) = AbyssalBlazeRule.Spot(sorted, -600, -308)!.Value;
+        foreach (var c in sorted)
+            for (var i = -10; i <= 10; i++)
+            {
+                var (bx, bz) = c.AlongX ? (c.X + 4f * i, c.Z) : (c.X, c.Z + 4f * i);
+                Assert.True(MathF.Sqrt((bx - x) * (bx - x) + (bz - z) * (bz - z)) > 5.5f);
+            }
+        Assert.InRange(x, -595, -580);
+        Assert.InRange(z, -289, -285);
+    }
+
+    [Fact]
+    public void Crystals_seen_all_at_once_say_nothing()
+        => Assert.Empty(AbyssalBlazeRule.Sort(Crystals.Select(c => (c.X, c.Z, 3.0)), firstAlongX: true));
+
+    [Theory]
+    [InlineData(Vengeance.Light, 0.76f, 0.96f, false, false, Vengeance.Dark)]  // the first Warrior there, when it died
+    [InlineData(Vengeance.Light, 0.90f, 0.96f, false, false, null)]
+    [InlineData(Vengeance.Dark, 0.76f, 0.70f, false, false, null)]
+    [InlineData(Vengeance.Dark, 0.76f, 0.65f, false, false, Vengeance.Light)]
+    [InlineData(Vengeance.Light, 0.05f, 0.10f, false, false, Vengeance.Dark)]
+    [InlineData(Vengeance.Light, 0f, 0.02f, true, false, Vengeance.Dark)]
+    [InlineData(Vengeance.Dark, 0.02f, 0f, false, true, Vengeance.Light)]
+    [InlineData(Vengeance.None, 1f, 0.5f, false, false, null)]                 // VBM gets us the first one
+    public void Both_halves_go_down_together(Vengeance now, float grief, float eater, bool griefDown, bool eaterDown, Vengeance? change)
+        => Assert.Equal(change, VengeanceRule.Change(now, grief, eater, griefDown, eaterDown));
+
+    [Fact]
+    public void The_nearest_puddle_of_the_right_kind()
+    {
+        Assert.Equal((3.5f, -3.5f), VengeanceRule.Puddle(Vengeance.Light, 0, -4.7f));
+        Assert.Equal((-3.5f, 3.5f), VengeanceRule.Puddle(Vengeance.Dark, 0, -4.7f));
+    }
 }
