@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.65", "Succubus, Gusion and Humbaba", [
+            new(NoteKind.Fixed, "Invoked Succubus (floors 84-86): the character stops 2 seconds before Passions' Heat lands instead of 0.8. A skill used in the last second still set off its debuff, which kills from full HP. It was the most common death on these floors. Reported by a player."),
+            new(NoteKind.Fixed, "Invoked Gusion (floors 96-98): after Right Smite or Left Smite, the character crosses to the side already hit before the other half of the room is hit too."),
+            new(NoteKind.Improved, "Invoked Humbaba (floors 86-89): ranged jobs walk up to it during Triple and Quadruple Blow, so that getting behind it for Bellows is one step. From a distance there was no time."),
+        ]),
         new("0.1.64", "Groups on the way out", [
             new(NoteKind.Fixed, "Two or more monsters asleep halfway to the open exit are now pulled out from range one by one, like those right next to it. The character could walk past them and wake both. For damage dealers and healers, and tanks where they fight one at a time. Reported by a player."),
         ]),
