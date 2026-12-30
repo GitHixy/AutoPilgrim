@@ -41,6 +41,8 @@ public static class IncensePolicy
 
         if (m.Boss)
         {
+            // Kept for this fight alone: pulled before it was used, it still goes. By hand it went through in the fight.
+            if (m.Floor == 99 && m.InCombat && barks > 0) return (Slot(Barkbalm), "the last boss, already on us");
             // Poisonfruit's ten seconds without harm cover the shrublets' enrage. The fairies take a cast: before the pull.
             if (m.InCombat)
                 return m.Floor == ShrubletFloor && Slot(Poisonfruit) >= 0 && (m.AddsEnraging || m.Dying)

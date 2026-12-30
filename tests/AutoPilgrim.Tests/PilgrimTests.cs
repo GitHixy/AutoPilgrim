@@ -357,6 +357,13 @@ public class IncensePolicyTests
     public void NoFairyOnceTheBossIsPulled() => Assert.Null(Slot([Bark, Bark, 0], On(50, boss: true, combat: true, aggro: 1)));
 
     [Fact]
+    public void TheLastBossGetsItsBarkbalmEvenOncePulled()
+    {
+        Assert.Equal(1, Slot([Poison, Bark, 0], On(99, boss: true, combat: true, aggro: 1)));
+        Assert.Null(Slot([Poison, Maze, 0], On(99, boss: true, combat: true, aggro: 1)));
+    }
+
+    [Fact]
     public void MazerootAtTheLastBossWithoutABarkbalm()
     {
         Assert.Equal(1, Slot([Poison, Maze, 0], On(99, boss: true)));

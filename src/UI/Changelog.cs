@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.74", "Barkbalm on floor 99", [
+            new(NoteKind.Fixed, "Floor 99: when the exit was in sight before the fight, the boss was taken for dead and the whole preparation was skipped, Barkbalm included. The character now prepares as on any other boss."),
+            new(NoteKind.Improved, "Floor 99: if the fight starts before the Barkbalm is used, it's used during the fight."),
+            new(NoteKind.Fixed, "Attacks slowed by Lethargy: after leaving the area, the character was taken for stuck and walked back into it before it landed. It now waits outside."),
+        ]),
         new("0.1.73", "Crowds on floors 81-98", [
             new(NoteKind.Changed, "Title runs, floors 81-98: a Poisonfruit is used as soon as three monsters are on you. It used to wait for low HP, but here most deaths come from full HP. Nobody in the recordings died after using one there."),
             new(NoteKind.Improved, "Passions' Heat (floors 84-86) with no wall to hide behind and no stun ready, and two or more monsters on you: a Poisonfruit is used before it lands, or a tank's invulnerability. Being held still with others hitting ended several runs."),
