@@ -46,6 +46,8 @@ public sealed unsafe partial class Runner
 
     private partial (int Slot, string Why)? DecideStone(StoneMoment m) => IncensePolicy.Decide(Snap.Stones, m);
 
+    private partial string? StoneKept(StoneMoment m) => IncensePolicy.Kept(Snap.Stones, m);
+
     private partial SkillTimer? DungeonSkillTimer(IBattleNpc n, double secondsInFight, bool witched) => null;
 
     // The dangerous ones are the bestiary's, played safe like anywhere else: none is beyond every job.

@@ -308,6 +308,21 @@ public class IncensePolicyTests
     private static int? Slot(byte[] stones, StoneMoment m) => IncensePolicy.Decide(stones, m)?.Slot;
 
     [Theory]
+    [InlineData(70, 1, true, true)]
+    [InlineData(70, 2, true, false)] // one of the two goes on this boss
+    [InlineData(70, 0, true, false)]
+    [InlineData(60, 1, true, false)]
+    [InlineData(99, 1, true, false)] // this is the one
+    [InlineData(70, 1, false, false)] // no title to climb for
+    public void The_player_is_told_when_the_last_Barkbalm_is_held_back(int floor, int held, bool title, bool told)
+    {
+        byte[] stones = [held > 0 ? Bark : (byte)0, held > 1 ? Bark : (byte)0, Poison];
+        var m = On(floor, boss: true) with { Title = title };
+        Assert.Equal(told, IncensePolicy.Kept(stones, m) != null);
+        if (told) Assert.Null(Slot(stones, m));
+    }
+
+    [Theory]
     [InlineData(85, 3, false, 2)]
     [InlineData(85, 2, false, null)]
     [InlineData(85, 2, true, 2)]    // full HP, held still by Passions' Heat with another one hitting: that ended a Paladin's climb

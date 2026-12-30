@@ -29,6 +29,11 @@ public static class IncensePolicy
     private const int CrowdKillsFrom = 81;
     private const int Crowd = 3;
 
+    /// <summary>What to tell the player at a boss that would have got the Barkbalm, were it not the last one of a title climb; null otherwise.</summary>
+    public static string? Kept(byte[] stones, StoneMoment m)
+        => m.Boss && m.Title && m.Floor is >= KeptFrom and < 99 && stones.Count(s => s == Barkbalm) == 1
+            ? "The last Barkbalm is kept for floor 99, so this boss goes without it." : null;
+
     /// <summary>The slot to use now and why; null for none.</summary>
     /// <param name="stones">Which incense each slot holds, 0 for none.</param>
     public static (int Slot, string Why)? Decide(byte[] stones, StoneMoment m)
