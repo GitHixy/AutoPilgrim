@@ -9,8 +9,11 @@ namespace AutoPalace.Engine;
 /// </summary>
 public static class BoundsOfSinRule
 {
-    /// <summary>The blast reaches 8 y from the middle.</summary>
-    private const float Out = 10.3f;
+    /// <summary>
+    /// The last pillar reaches 10 y from the middle, the blast 8, the nearest wall is at 15. A walk can end up to half a yalm short of its
+    /// goal: one to 10.3 y stopped at 9.9, and the pillar threw us out.
+    /// </summary>
+    private const float Out = 12f;
 
     /// <summary>Where to run, from the arena's centre, given where the first two pillars land. Null when they aren't neighbours.</summary>
     public static (float X, float Z)? Exit((float X, float Z) first, (float X, float Z) second)

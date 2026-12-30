@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.72", "Bounds of Sin on floor 99", [
+            new(NoteKind.Fixed, "Bounds of Sin (the boss of floor 99): on the way out, the character could stop half a yalm short, where the last pillar still reached, and be thrown out of the arena from full HP. Now it goes farther out. Reported by a player."),
+        ]),
         new("0.1.71", "Bellows and Passions' Heat", [
             new(NoteKind.Fixed, "Bellows (Invoked Humbaba, floors 86-89) kills and has no marker, so its size wasn't known. The character now gets out of it at once, and tanks use their invulnerability when there's no time to."),
             new(NoteKind.Improved, "Behind a wall from Passions' Heat, the character keeps attacking and using its defensives until 2 seconds before it lands. Stuns, interrupts and the invulnerability go on to the end. It used to stand there doing nothing while other monsters hit it."),

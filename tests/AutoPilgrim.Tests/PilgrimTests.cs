@@ -502,8 +502,11 @@ public class IncensePolicyTests
     public void Out_of_Bounds_of_Sin_over_the_last_pillars_place(float x1, float z1, float x2, float z2, float lastX, float lastZ)
     {
         var (x, z) = BoundsOfSinRule.Exit((x1, z1), (x2, z2))!.Value;
-        Assert.Equal(lastX / 7 * 10.3f, x, 0.1f);
-        Assert.Equal(lastZ / 7 * 10.3f, z, 0.1f);
+        Assert.Equal(MathF.Sign(lastX), MathF.Abs(x) < 0.1f ? 0 : MathF.Sign(x));
+        Assert.Equal(MathF.Sign(lastZ), MathF.Abs(z) < 0.1f ? 0 : MathF.Sign(z));
+        // Clear of the last pillar (3 y round its place) even half a yalm short, and well inside the walls.
+        var far = MathF.Sqrt(x * x + z * z);
+        Assert.InRange(far, 10f + 0.5f + 0.5f, 14f);
     }
 
     [Fact]
