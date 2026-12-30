@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.73", "Crowds on floors 81-98", [
+            new(NoteKind.Changed, "Title runs, floors 81-98: a Poisonfruit is used as soon as three monsters are on you. It used to wait for low HP, but here most deaths come from full HP. Nobody in the recordings died after using one there."),
+            new(NoteKind.Improved, "Passions' Heat (floors 84-86) with no wall to hide behind and no stun ready, and two or more monsters on you: a Poisonfruit is used before it lands, or a tank's invulnerability. Being held still with others hitting ended several runs."),
+            new(NoteKind.Fixed, "With the map hidden, the character stopped on its way for monsters it avoids on purpose, and then went to another room, back and forth."),
+        ]),
         new("0.1.72", "Bounds of Sin on floor 99", [
             new(NoteKind.Fixed, "Bounds of Sin (the boss of floor 99): on the way out, the character could stop half a yalm short, where the last pillar still reached, and be thrown out of the arena from full HP. Now it goes farther out. Reported by a player."),
         ]),

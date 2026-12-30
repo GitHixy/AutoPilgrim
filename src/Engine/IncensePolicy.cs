@@ -22,6 +22,13 @@ public static class IncensePolicy
     /// </summary>
     private const int ShrubletFloor = 10;
 
+    /// <summary>
+    /// From here on a Poisonfruit doesn't wait for low HP: attacks kill from full. On 81-98 no tank died of 255 floors with one monster
+    /// on them at a time, 19 did of the 95 where it came to three or more. Nobody died after a Poisonfruit, 38 times.
+    /// </summary>
+    private const int CrowdKillsFrom = 81;
+    private const int Crowd = 3;
+
     /// <summary>The slot to use now and why; null for none.</summary>
     /// <param name="stones">Which incense each slot holds, 0 for none.</param>
     public static (int Slot, string Why)? Decide(byte[] stones, StoneMoment m)
@@ -58,6 +65,11 @@ public static class IncensePolicy
         {
             var rescue = wipe >= 0 ? wipe : keep ? -1 : Slot(Barkbalm);
             if (rescue >= 0) return (rescue, $"HP {m.HpRatio:P0} with {m.Aggro} on us");
+        }
+        if (!m.Handled && m.InCombat && m.Floor >= CrowdKillsFrom && Slot(Poisonfruit) >= 0)
+        {
+            if (m.Aggro >= Crowd) return (Slot(Poisonfruit), $"{m.Aggro} on us at once");
+            if (m.HeldStill && m.Aggro >= 2) return (Slot(Poisonfruit), $"about to be held still with {m.Aggro} on us");
         }
         // A coffer with a fourth in it: that one takes its place. Until then all three stay for the deep floors, reached with an
         // empty bag one time in three when each full bag cost one. Poisonfruit is the one that saves a fight.

@@ -308,6 +308,34 @@ public class IncensePolicyTests
     private static int? Slot(byte[] stones, StoneMoment m) => IncensePolicy.Decide(stones, m)?.Slot;
 
     [Theory]
+    [InlineData(85, 3, false, 2)]
+    [InlineData(85, 2, false, null)]
+    [InlineData(85, 2, true, 2)]    // full HP, held still by Passions' Heat with another one hitting: that ended a Paladin's climb
+    [InlineData(85, 1, true, null)]
+    [InlineData(79, 3, false, null)]
+    public void A_crowd_past_80_gets_the_Poisonfruit_at_full_hp(int floor, int aggro, bool held, int? slot)
+        => Assert.Equal(slot, Slot([3, 3, 1], On(floor, combat: true, aggro: aggro) with { HeldStill = held }));
+
+    [Fact]
+    public void Three_on_us_past_80_never_cost_the_other_incenses() => Assert.Null(Slot([3, 3, 2], On(85, combat: true, aggro: 3)));
+
+    [Theory]
+    [InlineData(3f, false, false, true)]
+    [InlineData(4.5f, false, false, false)] // a wall may still be found
+    [InlineData(1.9f, false, false, false)] // too late to press anything
+    [InlineData(3f, true, false, false)]
+    [InlineData(3f, false, true, false)]
+    public void Held_in_the_open_only_without_a_wall_or_a_stun(float left, bool hiding, bool stun, bool open)
+        => Assert.Equal(open, PyreticRule.InTheOpen(left, hiding, stun));
+
+    [Theory]
+    [InlineData(2.5f, 2, true)]
+    [InlineData(2.5f, 1, false)]
+    [InlineData(3.5f, 2, false)] // a stone first
+    public void The_invulnerability_before_being_held_with_two_on_us(float left, int onUs, bool up)
+        => Assert.Equal(up, PyreticRule.WorthInvuln(true, left, onUs));
+
+    [Theory]
     [InlineData(10, 1, false, 0)]      // its adds are too much without the fairy
     [InlineData(20, 1, false, null)]
     [InlineData(20, 1, true, 0)]
