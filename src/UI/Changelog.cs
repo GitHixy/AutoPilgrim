@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.71", "Bellows and Passions' Heat", [
+            new(NoteKind.Fixed, "Bellows (Invoked Humbaba, floors 86-89) kills and has no marker, so its size wasn't known. The character now gets out of it at once, and tanks use their invulnerability when there's no time to."),
+            new(NoteKind.Improved, "Behind a wall from Passions' Heat, the character keeps attacking and using its defensives until 2 seconds before it lands. Stuns, interrupts and the invulnerability go on to the end. It used to stand there doing nothing while other monsters hit it."),
+            new(NoteKind.Fixed, "The entrance, the appraiser, the shops and the innkeeper are talked to even when the camera faces another way. The game refused, and the character stood there trying again and again."),
+        ]),
         new("0.1.70", "Safer walks between rooms", [
             new(NoteKind.Fixed, "On the way to a hiding place, the character waits for another attack that is about to land across it. After dodging Forward Barrage it could run back through it to hide from Rolling Barrage (Forgiven Corruption, 76-79), and lose most of its HP."),
             new(NoteKind.Fixed, "With nothing left to fight and the Pylon of Passage still closed, the character walks to another room. It now stops as soon as a monster is in sight there, and pulls from a distance. It used to walk right up to the group and wake them all."),
