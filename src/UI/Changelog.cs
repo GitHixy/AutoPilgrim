@@ -8,6 +8,14 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.77", "Last stop before 1.0", [
+            new(NoteKind.Improved, "From floor 51: when VBM stays in an attack, the bot now walks out after 0.45 seconds instead of at the last moment."),
+            new(NoteKind.Fixed, "Shuffling half a yalm to and fro inside an attack no longer counts as leaving it: the bot steps in and walks out."),
+            new(NoteKind.Fixed, "The walk away from an attack, or from a monster that blows up as it dies, starts at once instead of waiting seconds for a route."),
+            new(NoteKind.Added, "Tanks: the invulnerability goes up when there is no time left to get away from a Huldu (71-74) or a Dreamer (91-98) about to blow up."),
+            new(NoteKind.Fixed, "After an Alteration, the bot stopped 10 yalms from the small monsters that die in one hit and turned back. It now walks right up to them."),
+            new(NoteKind.Improved, "A Serenity found with the exit already open is kept for the next floor, unless three are held."),
+        ]),
         new("0.1.76", "Why it does that", [
             new(NoteKind.Added, "The overlay lists the last five decisions and why: a coffer opened or left, a rest, a dodge, a defensive, a pomander used or kept. What still holds is lit, the rest goes faint. It can be turned off in Settings."),
             new(NoteKind.Added, "The overlay says so when the last Barkbalm is kept for floor 99."),
