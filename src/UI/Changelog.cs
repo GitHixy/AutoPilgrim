@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.75", "Stuns", [
+            new(NoteKind.Fixed, "Every kind of stun, sleep and petrification is recognised. An unknown one was taken for a wall in the way, and the tries to reach cover were wasted on it."),
+            new(NoteKind.Fixed, "A death to an attack without a cast is put down to the monster that landed it, not to one killed earlier on the floor."),
+        ]),
         new("0.1.74", "Barkbalm on floor 99", [
             new(NoteKind.Fixed, "Floor 99: when the exit was in sight before the fight, the boss was taken for dead and the whole preparation was skipped, Barkbalm included. The character now prepares as on any other boss."),
             new(NoteKind.Improved, "Floor 99: if the fight starts before the Barkbalm is used, it's used during the fight."),
