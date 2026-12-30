@@ -25,7 +25,7 @@ public static class PilgrimPolicy
 
         // No items: Serenity is the only way out. Early floors hardly need potions, and the last one is kept.
         if (c.ItemPenalty)
-            return cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && (p.Floor > 60 || p.Count(Pomander.Serenity) >= 2)
+            return cfg.PomanderSerenity && Fresh(Pomander.Serenity) && c.LiftItemPenalty(60)
                 ? (Pomander.Serenity, "No items on this floor") : null;
         // Steel and Strength carry over floors: a new one while the last has more than two minutes left wastes it.
         bool Lasts(Pomander x) => x switch
